@@ -11,6 +11,8 @@ from typing import Any, TypeVar
 
 from filelock import FileLock, Timeout
 
+from misumi_mcp.config.private_files import private_directory
+
 R = TypeVar("R")
 
 
@@ -107,7 +109,8 @@ class ProcessLock:
             executor.shutdown(wait=False)
 
     def _acquire_sync(self, file_lock: FileLock, acquired: list[bool]) -> None:
-        self._lock_path.parent.mkdir(parents=True, exist_ok=True)
+        private_directory(self._lock_path.parent.parent)
+        private_directory(self._lock_path.parent)
         try:
             file_lock.acquire()
         except Timeout:

@@ -7,7 +7,9 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
+import os
 import sys
 from collections.abc import AsyncIterator, Awaitable
 from contextlib import asynccontextmanager
@@ -51,12 +53,17 @@ class RuleEvaluator:
     """每個 `session()` 啟動一個短命的子行程。"""
 
     def __init__(self, settings: Settings, *, engine_module: str = "py_mini_racer"):
+        self._trusted_hashes = settings.trusted_rule_hashes
         self._eval_timeout = settings.rules_eval_timeout_seconds
         self._memory_limit_mb = settings.rules_memory_limit_mb
         self._engine_module = engine_module
         self._active = 0
         # 回收工作在自己的 task 中進行，取消不會中斷它；這裡留著參照，避免它在完成前被回收掉。
         self._cleanups: set[asyncio.Task[None]] = set()
+
+    @property
+    def enabled(self) -> bool:
+        return self._trusted_hashes is None or bool(self._trusted_hashes)
 
     @property
     def active_workers(self) -> int:
@@ -76,6 +83,8 @@ class RuleEvaluator:
             await asyncio.shield(worker.terminate(graceful=True))
 
     async def _start(self) -> _WorkerSession:
+        if self._trusted_hashes == frozenset():
+            raise RuleEngineUnavailable("No CADENAS rule hashes have been approved")
         try:
             process = await asyncio.create_subprocess_exec(
                 sys.executable,
@@ -92,6 +101,11 @@ class RuleEvaluator:
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.DEVNULL,
                 limit=_LINE_LIMIT_BYTES,
+                env={
+                    k: v
+                    for k, v in os.environ.items()
+                    if k in {"SYSTEMROOT", "WINDIR", "LANG", "LC_ALL"}
+                },
             )
         except OSError as exc:
             raise RuleEngineUnavailable("could not start the rules worker process") from exc
@@ -185,6 +199,11 @@ class _WorkerSession:
     async def _call(self, op: str, **fields: Any) -> Any:
         if self._closed:
             raise RuleEvaluationFailed("session_closed")
+        if op in {"load_service", "lookup", "run_rule"}:
+            trusted = self._owner._trusted_hashes
+            digest = hashlib.sha256(fields["source"].encode("utf-8")).hexdigest()
+            if trusted is not None and digest not in trusted:
+                await self._fail(RuleEvaluationFailed("unapproved_rule"))
         self._next_id += 1
         request_id = self._next_id
         line = json.dumps({"id": request_id, "op": op, **fields}).encode("utf-8") + b"\n"

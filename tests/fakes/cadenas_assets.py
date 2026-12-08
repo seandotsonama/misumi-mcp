@@ -45,6 +45,8 @@ def _download(rel: str, target: Path) -> None:
 
 
 def ensure_downloaded() -> None:
+    if os.environ.get("MISUMI_MCP_TEST_LIVE_RULES") != "1":
+        pytest.skip("Live CADENAS scripts require explicit opt-in", allow_module_level=True)
     """缺少的檔案從 CADENAS 下載；下載不到時略過目前的測試（或整個模組）。"""
     for rel in DOWNLOADED:
         target = CACHE_VONA / rel

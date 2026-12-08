@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -59,7 +61,10 @@ class Settings:
     # 主機名稱（小寫）到基底網址；測試把它指向假的上游 server。
     host_overrides: Mapping[str, str] = field(default_factory=dict)
     # 依環境的 proxy 設定（HTTP(S)_PROXY、NO_PROXY）送出請求；False 時一律直連。
-    use_env_proxy: bool = True
+    use_env_proxy: bool = False
+    # Programmatic test injection only; never read from environment.
+    allow_private_network: bool = False
+    trusted_rule_hashes: frozenset[str] | None = frozenset()
 
     @property
     def locks_dir(self) -> Path:
@@ -173,6 +178,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         state_lock_timeout_seconds=lock_timeout,
         log_level=log_level,
         downloads_dir_override=downloads_dir,
+        trusted_rule_hashes=_rule_hashes(env),
     )
 
 
@@ -219,3 +225,18 @@ def _optional_int(
         upper = f" 且不大於 {maximum}" if maximum is not None else ""
         raise ConfigError(f"{ENV_PREFIX}{name} 的值 {raw!r} 必須不小於 {minimum}{upper}。")
     return value
+
+
+def _rule_hashes(env: Mapping[str, str]) -> frozenset[str]:
+    manifest = _get(env, "RULES_MANIFEST")
+    if manifest is None:
+        return frozenset()
+    try:
+        hashes = json.loads(Path(manifest).read_text(encoding="utf-8"))
+        if not isinstance(hashes, list) or not all(
+            isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) for h in hashes
+        ):
+            raise ValueError("expected a JSON array of lowercase SHA-256 digests")
+        return frozenset(hashes)
+    except (OSError, ValueError) as exc:
+        raise ConfigError(f"Invalid RULES_MANIFEST: {exc}") from exc

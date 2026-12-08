@@ -48,7 +48,13 @@ def settings_for(
     env = {"MISUMI_MCP_DATA_DIR": str(data_dir)}
     env.update({f"MISUMI_MCP_{name.upper()}": str(value) for name, value in values.items()})
     settings = load_settings(env)
-    return replace(settings, use_env_proxy=False, host_overrides=dict(host_overrides or {}))
+    return replace(
+        settings,
+        use_env_proxy=False,
+        allow_private_network=True,
+        trusted_rule_hashes=None,
+        host_overrides=dict(host_overrides or {}),
+    )
 
 
 def make_state(

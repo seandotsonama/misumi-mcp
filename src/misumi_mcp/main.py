@@ -34,6 +34,7 @@ from misumi_mcp.config import (
     configure_logging,
     load_settings,
 )
+from misumi_mcp.config.private_files import private_directory
 from misumi_mcp.tools.auth import register_auth_tools
 from misumi_mcp.tools.cad import register_cad_tools
 from misumi_mcp.tools.price import register_price_tools
@@ -126,7 +127,7 @@ def run() -> None:
         raise SystemExit(2) from None
     configure_logging(settings)
     try:
-        settings.data_dir.mkdir(parents=True, exist_ok=True)
+        private_directory(settings.data_dir)
     except OSError as exc:
         print(f"{SERVER_NAME}: 無法建立資料目錄 {settings.data_dir}：{exc}", file=sys.stderr)
         raise SystemExit(1) from None

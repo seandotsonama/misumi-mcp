@@ -36,6 +36,7 @@ from misumi_mcp.api.errors import (
     DeadlineExceeded,
     UpstreamError,
 )
+from misumi_mcp.api.network_policy import PublicResolver, validate_download_url
 from misumi_mcp.api.throttle import Throttle
 from misumi_mcp.config import Clock, Settings, SharedState, StateBusy
 
@@ -115,6 +116,7 @@ class HttpClient:
         self._total_timeout = settings.http_total_timeout_seconds
         self._block_cooldown = settings.block_cooldown_seconds
         self._use_env_proxy = settings.use_env_proxy
+        self._allow_private_network = settings.allow_private_network
         self._throttle = throttle
         self._state = state
         self._clock = clock
@@ -178,10 +180,12 @@ class HttpClient:
 
         超過 `max_bytes` 時 raise UpstreamError，且不留下目的檔。403 的分類同 `request`。
         """
+        if not self._allow_private_network:
+            validate_download_url(url)
         host = _host_of(url)
         path = urlsplit(url).path
         await self._admit(host)
-        kwargs = self._proxy_kwargs(url, host)
+        kwargs = self._proxy_kwargs(url, host) if self._allow_private_network else {}
         timeout = self._timeout(total_is_remaining=True)
         dest.parent.mkdir(parents=True, exist_ok=True)
         partial = dest.with_name(dest.name + ".part")
@@ -404,7 +408,14 @@ class HttpClient:
     def _http(self) -> aiohttp.ClientSession:
         if self._session is None or self._session.closed:
             # cookie 不保存：登入狀態由 token 承載，請求之間不帶任何隱含狀態。
-            self._session = aiohttp.ClientSession(cookie_jar=aiohttp.DummyCookieJar())
+            connector = (
+                None
+                if self._allow_private_network
+                else aiohttp.TCPConnector(resolver=PublicResolver(), use_dns_cache=False)
+            )
+            self._session = aiohttp.ClientSession(
+                cookie_jar=aiohttp.DummyCookieJar(), connector=connector
+            )
         return self._session
 
     @staticmethod
