@@ -5,14 +5,15 @@ from __future__ import annotations
 import json
 import logging
 import os
+import tempfile
 import time
-import uuid
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from pathlib import Path
 from typing import Protocol
 
 from misumi_mcp.config.locks import ProcessLock, StateBusy
+from misumi_mcp.config.private_files import private_directory, read_private
 
 # os.replace 遇到 PermissionError 時的重試等待（秒）。
 _REPLACE_RETRY_DELAYS = (0.05, 0.1, 0.2, 0.4)
@@ -83,7 +84,8 @@ class SharedState:
 
     def _read_sync(self) -> dict | None:
         try:
-            raw = self._path.read_text(encoding="utf-8")
+            private_directory(self._path.parent)
+            raw = read_private(self._path)
         except FileNotFoundError:
             return None
         try:
@@ -102,10 +104,13 @@ class SharedState:
         if data is None:
             self._with_retry(self._delete_file)
             return
-        self._path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self._path.with_name(f"{self._path.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp")
+        private_directory(self._path.parent)
+        payload = json.dumps(data, ensure_ascii=False, indent=2)
+        fd, name = tempfile.mkstemp(prefix=self._path.name + ".", suffix=".tmp", dir=self._path.parent)
+        tmp = Path(name)
         try:
-            tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                stream.write(payload)
             self._with_retry(lambda: os.replace(tmp, self._path))
         except BaseException:
             tmp.unlink(missing_ok=True)

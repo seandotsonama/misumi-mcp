@@ -15,18 +15,17 @@ classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: Manufacturing",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
-  "Operating System :: OS Independent",
+  "Operating System :: POSIX",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
   "mcp[cli]>=1.12,<2",     # <2 必須保留：2.0 搬動了 mcp.server.fastmcp 並改名 FastMCP
   "aiohttp>=3.9",
   "mini-racer>=0.12.4,<0.15",
-  "filelock",
+  "filelock>=4.3.3",
 ]
 
 [project.urls]

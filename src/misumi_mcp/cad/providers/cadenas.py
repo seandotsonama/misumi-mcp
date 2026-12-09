@@ -122,6 +122,12 @@ class CadenasProvider:
             return ManualVerdict(ManualReason.NO_CAD, "這個型號沒有 3D CAD 檔可以下載。", None)
         if _rule_prj(info) is None:
             return _no_rule_file()
+        if not self._rules.enabled:
+            return ManualVerdict(
+                ManualReason.UNAPPROVED_RULES,
+                "Automatic CADENAS downloads require reviewed rule hashes. Download manually.",
+                None,
+            )
         return Supported(PROVIDER_NAME)
 
     def required_terms(self, info: CadInfo) -> frozenset[TermId]:
@@ -237,7 +243,7 @@ class CadenasProvider:
         except RuleEngineUnavailable:
             return ManualVerdict(
                 ManualReason.JS_ENGINE_UNAVAILABLE,
-                "這台機器無法載入計算 CADENAS 規則用的 JS 引擎，請真人用商品頁下載。",
+                "CADENAS rules are disabled unless reviewed hashes are configured and the JS engine is available. Please download manually from the product page.",
                 None,
             )
 

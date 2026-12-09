@@ -46,6 +46,7 @@ class ManualReason(str, Enum):
     UNSUPPORTED_VENDOR = "unsupported_vendor"
     NO_RULE_FILE = "no_rule_file"
     JS_ENGINE_UNAVAILABLE = "js_engine_unavailable"
+    UNAPPROVED_RULES = "unapproved_rules"
     NO_CAD = "no_cad"
     FIXED_REFERENCE_ONLY = "fixed_reference_only"
     UNSUPPORTED_SITE_TYPE = "unsupported_site_type"

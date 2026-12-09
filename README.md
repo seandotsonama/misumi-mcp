@@ -9,37 +9,22 @@
 
 執行時只用一般 HTTP 呼叫 MISUMI 網站本來就在用的 JSON API，不使用瀏覽器自動化。內建用戶端節流，被網站的 bot 防護擋下時會停止並告訴 agent 暫停一段時間。
 
-## 安裝
+## Hardened fork setup
 
-1. 安裝 [uv](https://docs.astral.sh/uv/)。
+This fork targets macOS/Linux with Python 3.11+. Read [SECURITY.md](SECURITY.md)
+for security boundaries, CADENAS limitations, and the tested launch configuration.
+The upstream PyPI package does **not** contain these fixes. Use a reviewed checkout
+of this fork and its committed dependency lockfile:
 
-   Windows（PowerShell）：
-
-   ```powershell
-   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   ```
-
-   macOS／Linux：
-
-   ```sh
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-
-2. 加到 MCP client。server 以 stdio 傳輸執行，`uvx` 會自動從 PyPI 下載並執行最新版，不需要另外 clone 或安裝。以 Claude Code 為例：
-
-   ```
-   claude mcp add misumi -- uvx misumi-mcp
-   ```
-
-   其他 MCP client 的設定檔格式不同，但欄位相同：command 是 `uvx`，args 是 `["misumi-mcp"]`。要覆寫預設值時，用該 MCP client 設定環境變數的方式帶入下方的 `MISUMI_MCP_*` 變數。
-
-3. 重新啟動 MCP client，請 agent 呼叫 `login`，在它給的網址輸入 MISUMI 帳號密碼。
-
-### 從原始碼執行（開發用）
-
+```sh
+uv sync --locked
+uv run --locked --project /absolute/path/to/misumi-mcp misumi-mcp
 ```
-claude mcp add misumi-dev -- uv run --project <本專案的路徑> misumi-mcp
-```
+
+For an MCP client, use command `uv` with arguments
+`["run", "--locked", "--project", "/absolute/path/to/misumi-mcp", "misumi-mcp"]`.
+Pin the checkout to the reviewed commit before connecting the client. These commands
+are instructions, not an automatic MCP client registration.
 
 ## 登入
 
@@ -103,11 +88,10 @@ claude mcp add misumi-dev -- uv run --project <本專案的路徑> misumi-mcp
 
 ## Proxy
 
-- 對外請求自動使用系統的 proxy 設定：`HTTP_PROXY`、`HTTPS_PROXY` 等環境變數；Windows 上沒有設定這些環境變數時，也會使用系統（Internet Settings）的 proxy。
-- 符合 `NO_PROXY` 的主機不經過 proxy。
-- 永遠不會讀取 `.netrc`，所以不會意外附加帳密。
-- 只支援 HTTP proxy。選到 SOCKS proxy（`socks4`、`socks5` 等）時，請求不會送出，會立即回錯誤並寫明不支援的 scheme。
-- 透過 proxy 的 HTTPS 以 CONNECT 轉送，proxy 看不到 token。TLS 攔截式的 proxy 會換掉伺服器憑證，需要系統信任該 proxy 的根憑證，否則連線會失敗。
+This fork uses direct HTTPS connections and ignores inherited proxy settings.
+DNS results must be public addresses. CAD downloads additionally require an exact
+approved hostname and port 443. Redirects remain disabled. Deployments requiring
+an enterprise proxy need a separately reviewed network policy.
 
 ## 開發
 
@@ -116,11 +100,12 @@ uv run pytest          # 不連 MISUMI；live 測試需用 -m live 明確選取
 uv run ruff check .
 ```
 
-CADENAS 的規則 JS 是第三方程式碼，不放在 repo 裡。第一次跑測試時會從 CADENAS 的公開路徑下載到 `tests/.cadenas-cache/`，之後重複使用；下載不到時，相關測試會略過。
+CADENAS 的規則 JS 是第三方程式碼，不放在 repo 裡。只有明確設定 `MISUMI_MCP_TEST_LIVE_RULES=1` 時才會從 CADENAS 的公開路徑下載到 `tests/.cadenas-cache/`，之後重複使用；下載不到時，相關測試會略過。
 
-## 發布
+## Fork validation
 
-推送 `v*` tag（例如 `v0.1.0`）時，GitHub Actions 打包並以 PyPI Trusted Publishing 發布，不需要 token。打 tag 前先在本機跑完整測試，並把 `pyproject.toml` 的 `version` 改成同一個版本。
+GitHub Actions runs lint and offline regression tests on macOS and Linux.
+Automatic publishing to the upstream PyPI package is disabled in this fork.
 
 ## 授權
 
