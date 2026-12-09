@@ -83,8 +83,20 @@ client sends no cookies or Authorization header to this same-origin endpoint.
   No file download was attempted, so this failure is not from the hardened
   download-host allowlist. The format code is confirmed by the live format list.
 
-The next discriminating check is a user-signed-in browser download of the same part
-and format. Keep the existing network and credential boundaries; do not treat
+After the user signed in to the US website, the same Chrome product page successfully
+generated and downloaded STEP(AP214). The download was `SFJ6-100_STEP.zip` (2,455
+bytes), containing `SFJ6-100.stp` (10,510 bytes). The STEP opening/closing markers and
+matching part number were verified without executing or rendering the file. Chrome
+also displayed Download complete. This confirms that this account, part and format
+can download through the normal signed-in website.
+
+At the same time, the MCP reported `logged_in=true` with no missing CAD terms, but
+its STEP request still returned `not_processed`. Browser and MCP sessions are
+separate. This narrows the remaining issue to the MCP request path/context; it does
+not establish which missing header, session requirement or edge policy is responsible.
+Successful browser download is not validation of automatic MCP CAD downloads.
+
+Keep the existing network and credential boundaries; do not treat
 `not_processed` as success or work around a challenge. No challenge-solving,
 cookie transfer, proxy change, or direct backend substitution was attempted.
 
