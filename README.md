@@ -48,10 +48,11 @@ when `MISUMI_MCP_DATA_DIR` is unchanged. Sign in with a US account and review th
 terms again. Do not copy Taiwan tokens or consent into the US files.
 
 Anonymous US categories, part lookup, configuration, CAD metadata and USD pricing
-were verified on December 9, 2026. US credential submission/renewal and actual CAD
-downloads still require verification with a user's US account. The public US frontend
-uses compatible login and RapidDesign request formats; this is not a claim that
-account-dependent flows have been tested live. See [US observations](docs/misumi-us-site-facts.md).
+were verified on December 9, 2026. US sign-in, stored-session validation, CAD consent
+and customer pricing were subsequently verified. Token renewal remains unverified.
+The sample STEP download returned `not_processed` from the US site's Akamai edge
+without a job ticket or file URL; successful CAD downloads remain unverified.
+See [US observations](docs/misumi-us-site-facts.md) for the investigation and limits.
 
 ## Tools
 

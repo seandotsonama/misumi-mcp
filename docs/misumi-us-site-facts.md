@@ -1,8 +1,9 @@
 # MISUMI US integration observations
 
-Observed December 9, 2026 for Issue #3. Only public homepage/frontend assets and
-ordinary anonymous catalog/price/CAD metadata requests were read. No account was
-created, no password was submitted, no terms were accepted, and no order was placed.
+Observed December 9, 2026 for Issue #3. Initial checks used public frontend assets
+and anonymous catalog/price/CAD metadata requests. Subsequent checks used the US
+session and consent established by the user's manual sign-in. No account was
+created and no order was placed. Credentials and account identifiers are omitted.
 The Taiwan research in `misumi-site-facts.md` remains historical reference material.
 
 ## Public frontend configuration
@@ -47,15 +48,45 @@ included. Native units remain as returned; no unit conversion was introduced.
 
 Static US frontend evidence shows the same `auth/login` body (`loginId`, `password`),
 `auth/check`, `auth/logout`, and form-encoded refresh endpoint as the inherited client.
-Authentication and renewal have not been exercised with a real US account.
+US sign-in, stored-session validation, recorded CAD consent and customer pricing
+have since been verified with the user's US account. Token renewal remains unverified.
 
 The frontend calls `/vona2/pc/system/api/cadDownload` and `cadSupplyInquiry`
 **without a trailing slash**, with the existing `brandCode`, `productCode`,
 `formatType`, `userId` and subsequent `request_code` shapes. The fork now uses those
 US paths and US Origin/Referer headers. The frontend accepts a ready `outPutPath`
-or a `receptionCode` for polling. Live CAD generation/download remains unverified
-until the user signs in and accepts the applicable terms. No download allowlist
-hosts were added as part of the migration.
+or a `receptionCode` for polling. The authenticated CAD attempt failed as detailed
+below; successful generation/download remains unverified. No download allowlist
+hosts were added as part of the migration. A body containing `userId` does not prove
+that the US service needs no browser session or other request context. The inherited
+client sends no cookies or Authorization header to this same-origin endpoint.
+
+### CAD failure investigation
+
+- The normal Chrome product page for SFJ6-100 eventually loaded its CAD format
+  selector, including STEP(AP214). Chrome was signed out and displayed an email
+  field and reCAPTCHA notice for the guest download flow. No guest submission was
+  made; this does not establish whether a signed-in browser download works.
+- An ordinary POST to `/vona2/pc/system/api/cadFormatList` returned HTTP 308 to
+  `/vona2/pc/system/api/cadFormatList/`. An explicit request to that same-host
+  canonical path returned HTTP 200 from `Vercel` with a format list confirming
+  `STEP_AP214` and `SW`. Automatic redirect following remained disabled.
+- A signed-in MCP STEP request to `cadDownload` returned HTTP 200, JSON
+  `status=not_processed`, embedded `http_status=200`, and a `reference` field.
+  There was no `receptionCode` or `outPutPath`. The reference value was not logged.
+- A diagnostic request to `cadDownload/` produced the same response, with
+  `Server: AkamaiGHost`. Changing the trailing slash did not solve the failure;
+  no production routing change was made on that basis.
+- This points to rejection at the site's edge or behind it before a CAD job/file
+  is returned. The response does not reveal the exact rule or establish whether
+  missing browser context, service policy, or another upstream condition caused it.
+  No file download was attempted, so this failure is not from the hardened
+  download-host allowlist. The format code is confirmed by the live format list.
+
+The next discriminating check is a user-signed-in browser download of the same part
+and format. Keep the existing network and credential boundaries; do not treat
+`not_processed` as success or work around a challenge. No challenge-solving,
+cookie transfer, proxy change, or direct backend substitution was attempted.
 
 The public frontend also has different CADENAS proxy/orchestration code. We have
 not established US compatibility for executing the inherited CADENAS rule workflow.

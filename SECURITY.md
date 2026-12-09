@@ -68,7 +68,9 @@ explicit MISUMI_MCP_TEST_LIVE_RULES=1, including when cached. Do not enable that
 as part of normal validation.
 
 US catalog queries, configuration, CAD metadata and anonymous USD prices were checked
-on December 9, 2026. A live US login and actual vendor downloads have not been validated. Remote
+on December 9, 2026. US login and customer pricing were subsequently validated;
+token renewal and successful CAD downloads remain unverified. The sample STEP
+request returned `not_processed` before any file URL was available. Remote
 login relays remain an advanced feature: use HTTPS and a trusted relay; the inherited
 HTTP relay option is not suitable for credentials. The safest setup is the default
 loopback login page. CAD files should still be treated as untrusted documents.
