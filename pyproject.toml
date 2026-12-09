@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "misumi-mcp"
-version = "0.1.1"
-description = "讓 AI agent 使用 MISUMI 台灣型錄的 MCP server：搜尋零件、查規格與價格、下載 CAD，密碼不經過 LLM"
+version = "0.2.0"
+description = "Hardened MISUMI US MCP server: catalog, specifications, USD pricing and CAD"
 readme = "README.md"
 license = {file = "LICENSE"}
 authors = [{name = "Jason Chueh"}]
@@ -29,9 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jasoncychueh/misumi-mcp"
-Repository = "https://github.com/jasoncychueh/misumi-mcp.git"
-Issues = "https://github.com/jasoncychueh/misumi-mcp/issues"
+Homepage = "https://github.com/seandotsonama/misumi-mcp"
+Repository = "https://github.com/seandotsonama/misumi-mcp.git"
+Issues = "https://github.com/seandotsonama/misumi-mcp/issues"
 
 [project.scripts]
 misumi-mcp = "misumi_mcp.main:run"

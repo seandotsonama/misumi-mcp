@@ -13,7 +13,7 @@ from misumi_mcp.api.models import CadInfo, CadRef, SeriesSummary
 from misumi_mcp.auth import TermId, ValidSession
 
 MISUMI_PRODUCT_URL = (
-    "https://tw.misumi-ec.com/vona2/detail/{series}/?ProductCode={pn}&HissuCode={pn}"
+    "https://us.misumi-ec.com/vona2/detail/{series}/?ProductCode={pn}&HissuCode={pn}"
 )
 
 # 製造商網址只保留這些 query 參數。用允許清單而不是黑名單：之後出現任何帶使用者身分的

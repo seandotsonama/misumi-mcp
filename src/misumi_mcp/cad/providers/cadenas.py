@@ -119,7 +119,7 @@ class CadenasProvider:
     def assess(self, info: CadInfo) -> Supported | ManualVerdict:
         """純函式：規則檔存不存在、JS 引擎能不能載入要到 `generate` 才知道。"""
         if not info.has_dynamic_3d:
-            return ManualVerdict(ManualReason.NO_CAD, "這個型號沒有 3D CAD 檔可以下載。", None)
+            return ManualVerdict(ManualReason.NO_CAD, "No 3D CAD download is available for this part.", None)
         if _rule_prj(info) is None:
             return _no_rule_file()
         if not self._rules.enabled:
@@ -278,6 +278,6 @@ def _rule_prj(info: CadInfo) -> str | None:
 def _no_rule_file() -> ManualVerdict:
     return ManualVerdict(
         ManualReason.NO_RULE_FILE,
-        "CADENAS 沒有這個型號的規則，無法自動計算，請真人用商品頁下載。",
+        "No supported CADENAS rule is available for this part. Download from the US product page.",
         None,
     )

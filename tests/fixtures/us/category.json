@@ -1,0 +1,718 @@
+{
+  "totalCount": 13,
+  "categoryList": [
+    {
+      "categoryCode": "mech",
+      "categoryName": "Automation Components",
+      "childCategoryList": [
+        {
+          "categoryCode": "M0100000000",
+          "categoryName": "Linear Motion",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1500000000",
+          "categoryName": "Extrusions, Supports & Struts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1800000000",
+          "categoryName": "Adjusting Hardware, Fasteners & Accessories",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0300000000",
+          "categoryName": "Locating & Positioning Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0800000000",
+          "categoryName": "Rotary Motion",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1000000000",
+          "categoryName": "Rotary Power Transmission",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M2200000000",
+          "categoryName": "Connecting Parts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1100000000",
+          "categoryName": "Conveyors & Material Handling",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1900000000",
+          "categoryName": "Pneumatics",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0900000000",
+          "categoryName": "Motors & Reducers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0500000000",
+          "categoryName": "Positioning Stages, Optical & Inspection Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0400000000",
+          "categoryName": "Sensors & Switches",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3400000000",
+          "categoryName": "Vacuum Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3500000000",
+          "categoryName": "Hydraulic Equipment",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3600000000",
+          "categoryName": "Spray Equipment",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M2000000000",
+          "categoryName": "Pipes, Tubes, Hoses & Fittings",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M2100000000",
+          "categoryName": "Modules & Units",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M0600000000",
+          "categoryName": "Temperature Control Units",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1600000000",
+          "categoryName": "Casters, Leveling Mounts & Anchor Brackets",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1700000000",
+          "categoryName": "Door & Cabinet Hardware",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1200000000",
+          "categoryName": "Springs & Shock Absorbers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1300000000",
+          "categoryName": "Maintenance & Safety Products",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3800000000",
+          "categoryName": "Robot Parts",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "mech_screw",
+      "categoryName": "Fasteners",
+      "childCategoryList": [
+        {
+          "categoryCode": "M3301000000",
+          "categoryName": "Screws & Bolts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3302000000",
+          "categoryName": "Washers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3303000000",
+          "categoryName": "Nuts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3307000000",
+          "categoryName": "Anchoring Hardware",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3306000000",
+          "categoryName": "Riveting Hardware",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3304000000",
+          "categoryName": "Inserts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3310000000",
+          "categoryName": "Fastener Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1803000000",
+          "categoryName": "Spacers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1801000000",
+          "categoryName": "Shims ",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1806000000",
+          "categoryName": "Hair Pins & Cotter Pins",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1808000000",
+          "categoryName": "Machine Keys",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1809000000",
+          "categoryName": "Retaining Rings & Snap Rings",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M3305000000",
+          "categoryName": "Screw Plug Hardware",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "mech_material",
+      "categoryName": "Materials",
+      "childCategoryList": [
+        {
+          "categoryCode": "M1406000000",
+          "categoryName": "Ceramics",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1405000000",
+          "categoryName": "Glass Plates & Mirrored Plates",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1409000000",
+          "categoryName": "Mesh",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1401000000",
+          "categoryName": "Metal Materials",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1403000000",
+          "categoryName": "Perforated Metals, Fences, Nets & Panels",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1404000000",
+          "categoryName": "Resin Materials",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1407000000",
+          "categoryName": "Thermal Insulation Materials",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1411000000",
+          "categoryName": "Transparent Resin Covers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "M1408000000",
+          "categoryName": "Urethane, Rubber, Sponge & Felt",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "el_wire",
+      "categoryName": "Wiring Components",
+      "childCategoryList": [
+        {
+          "categoryCode": "E1426000000",
+          "categoryName": "Cordsets",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1410000000",
+          "categoryName": "Cable Accessories",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1413000000",
+          "categoryName": "Cable Gland Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1414000000",
+          "categoryName": "Cable Bushings, Clips & Stickers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1412000000",
+          "categoryName": "Cable Organization ",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1423000000",
+          "categoryName": "Computer & AV Cables",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1403000000",
+          "categoryName": "Crimp Terminal Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1408000000",
+          "categoryName": "Electrical Conduits",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1407000000",
+          "categoryName": "Electrical Tubing & Sleeving",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1411000000",
+          "categoryName": "Electrical Wiring Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1404000000",
+          "categoryName": "Equipment Specific Cables",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1424000000",
+          "categoryName": "LAN & Industrial Network Cables",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1417000000",
+          "categoryName": "Screw & Spacer Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1419000000",
+          "categoryName": "Specialized Wiring Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1405000000",
+          "categoryName": "Wire & Cable",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1402000000",
+          "categoryName": "Wiring Connectors",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1409000000",
+          "categoryName": "Wire Ducts & Cable Raceways",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "el_control",
+      "categoryName": "Electrical & Controls",
+      "childCategoryList": [
+        {
+          "categoryCode": "E1900000000",
+          "categoryName": "Circuit Board Parts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1300000000",
+          "categoryName": "Communication Hubs & Converters",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1500000000",
+          "categoryName": "Electrical Board, Cabinet & Enclosure Parts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E2100000000",
+          "categoryName": "Electrical Wiring Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1100000000",
+          "categoryName": "Electromechanical Controls",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1700000000",
+          "categoryName": "Inspection & Measurement Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1600000000",
+          "categoryName": "Personal Computer Parts",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E1200000000",
+          "categoryName": "Power Distribution",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E2000000000",
+          "categoryName": "Power Supplies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "E3100000000",
+          "categoryName": "Terminal Blocks",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "fs_machining",
+      "categoryName": "Cutting Tools",
+      "childCategoryList": [
+        {
+          "categoryCode": "T0101000000",
+          "categoryName": "Carbide End Mills",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0110000000",
+          "categoryName": "Chamfering & Centering Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0104000000",
+          "categoryName": "Custom Size Straight Flute End Mills",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0107000000",
+          "categoryName": "Drill Bits",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0102000000",
+          "categoryName": "HSS End Mills",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0103000000",
+          "categoryName": "Milling Inserts & Holders",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0109000000",
+          "categoryName": "Reamers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0105000000",
+          "categoryName": "Specialized Cutters",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0108000000",
+          "categoryName": "Threading Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0106000000",
+          "categoryName": "Turning Tools",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "fs_processing",
+      "categoryName": "Tools & Accessories",
+      "childCategoryList": [
+        {
+          "categoryCode": "T0300000000",
+          "categoryName": "Measurement Tools & Equipment",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0600000000",
+          "categoryName": "Hand Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0500000000",
+          "categoryName": "Grinding & Polishing Supplies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0200000000",
+          "categoryName": "Machine Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0800000000",
+          "categoryName": "Pneumatic Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0700000000",
+          "categoryName": "Power Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T2600000000",
+          "categoryName": "Soldering & Antistatic Supplies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0400000000",
+          "categoryName": "Electrical Discharge Tools",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T0900000000",
+          "categoryName": "Lubrication Tools & Products",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "fs_logistics",
+      "categoryName": "Material Handling & Storage",
+      "childCategoryList": [
+        {
+          "categoryCode": "T2001000000",
+          "categoryName": "Tape Supplies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T2206000000",
+          "categoryName": "Tool Cabinets & Container Racks",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "fs_health",
+      "categoryName": "Safety & General Supplies",
+      "childCategoryList": [
+        {
+          "categoryCode": "T1900000000",
+          "categoryName": "Construction Supplies",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "fs_lab",
+      "categoryName": "Lab & Cleanroom Supplies",
+      "childCategoryList": [
+        {
+          "categoryCode": "T2709000000",
+          "categoryName": "Cleanroom Supplies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "T2705000000",
+          "categoryName": "Lab Containers",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "press",
+      "categoryName": "Press Die Components",
+      "childCategoryList": [
+        {
+          "categoryCode": "P0300000000",
+          "categoryName": "Press Die Components & Peripherals",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "P0200000000",
+          "categoryName": "Guide Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "P0100000000",
+          "categoryName": "Punches & Dies",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "P0400000000",
+          "categoryName": "Springs",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "mold",
+      "categoryName": "Plastic Mold Components",
+      "childCategoryList": [
+        {
+          "categoryCode": "K0300000000",
+          "categoryName": "Core Pins",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0500000000",
+          "categoryName": "Date & Recycle Mark Inserts, Pins with Gas Vent",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0100000000",
+          "categoryName": "Ejector Pins",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0200000000",
+          "categoryName": "Ejector Sleeves & Center Pins",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1200000000",
+          "categoryName": "Large Mold & Die Casting Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0700000000",
+          "categoryName": "Leader & Ejector Space Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0800000000",
+          "categoryName": "Mold Opening Controllers",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1000000000",
+          "categoryName": "Plastic Mold Accessories",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0900000000",
+          "categoryName": "Plastic Mold Heating & Cooling",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0400000000",
+          "categoryName": "Sprue Bushings, Gates & Other Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0600000000",
+          "categoryName": "Undercuts & Plates",
+          "childCategoryList": []
+        }
+      ]
+    },
+    {
+      "categoryCode": "injection",
+      "categoryName": "Injection Molding Components",
+      "childCategoryList": [
+        {
+          "categoryCode": "K1401000000",
+          "categoryName": "Purging Agents",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1602000000",
+          "categoryName": "Injection Molding Machine Products",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1603000000",
+          "categoryName": "Accessories for Equipment",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1601000000",
+          "categoryName": "Auxiliary Equipment",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1504000000",
+          "categoryName": "Cylinders",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1505000000",
+          "categoryName": "Air Chucks for Runner",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1506000000",
+          "categoryName": "Chuck Board Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1507000000",
+          "categoryName": "Frames",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1502000000",
+          "categoryName": "Suction Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1508000000",
+          "categoryName": "Parallel Air Chucks",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1509000000",
+          "categoryName": "Special Air Chucks",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K1604000000",
+          "categoryName": "Mold Maintenance",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0903000000",
+          "categoryName": "Couplers, Plugs & One-Touch Joints",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0902000000",
+          "categoryName": "Heat Insulation Sheets",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0904000000",
+          "categoryName": "Heating & Cooling Hose Components",
+          "childCategoryList": []
+        },
+        {
+          "categoryCode": "K0901000000",
+          "categoryName": "Plastic Mold Heating Components",
+          "childCategoryList": []
+        }
+      ]
+    }
+  ]
+}

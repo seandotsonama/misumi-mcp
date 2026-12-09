@@ -48,7 +48,7 @@ class RapidDesignProvider:
     def assess(self, info: CadInfo) -> Supported | ManualVerdict:
         if info.has_dynamic_3d:
             return Supported(PROVIDER_NAME)
-        return ManualVerdict(ManualReason.NO_CAD, "這個型號沒有 3D CAD 檔可以下載。", None)
+        return ManualVerdict(ManualReason.NO_CAD, "No 3D CAD download is available for this part.", None)
 
     def required_terms(self, info: CadInfo) -> frozenset[TermId]:
         return frozenset({TermId.MISUMI_CAD})

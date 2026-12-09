@@ -1,7 +1,7 @@
 """對外主機的基底網址表。
 
 各端點的路徑與固定參數集中在這個模組。主機與路徑的事實來源是
-`docs/misumi-site-facts.md`。
+`docs/misumi-us-site-facts.md`。
 """
 
 from __future__ import annotations
@@ -22,16 +22,16 @@ class Host(str, Enum):
     CATALOG = "catalog"  # 型錄 API、auth/*、cad/*、cadLog/add
     PRICE = "price"  # 價格微服務
     MAUTH = "mauth"  # token 續期
-    SITE = "site"  # tw.misumi-ec.com 前端與 RapidDesign 的 vona2 API
+    SITE = "site"  # MISUMI US frontend and same-origin RapidDesign API
     CADENAS = "cadenas"  # CADENAS PARTcommunity（MISUMI 設定器）
     WEBASSISTANTS = "webassistants"  # SMC 等製造商的 webassistant
 
 
 DEFAULT_HOST_BASES: Mapping[Host, str] = {
-    Host.CATALOG: "https://api.tw.misumi-ec.com",
-    Host.PRICE: "https://api-tw.misumi-ec.com",
-    Host.MAUTH: "https://tw.mauth.misumi-ec.com",
-    Host.SITE: "https://tw.misumi-ec.com",
+    Host.CATALOG: "https://api.us.misumi-ec.com",
+    Host.PRICE: "https://api-us.misumi-ec.com",
+    Host.MAUTH: "https://us.mauth.misumi-ec.com",
+    Host.SITE: "https://us.misumi-ec.com",
     Host.CADENAS: "https://misumi-configurator-jp.partcommunity.com",
     Host.WEBASSISTANTS: "https://webassistants.partcommunity.com",
 }
@@ -73,14 +73,14 @@ class HostTable:
 # -- MISUMI 型錄 API 的共用參數與 auth 端點 -----------------------------------------
 
 # 公開、固定、不是密鑰的前端 applicationId。
-APPLICATION_ID = "ea307357-5e68-4e20-bd01-8a3139ce03f0"
-LANGUAGE = "CHI"
+APPLICATION_ID = "72c49146-6b86-4155-a63c-499b00972294"
+LANGUAGE = "ENG"
 
 # 型錄 API 每個請求都帶的 query；登入後另加 sessionId。
 CATALOG_BASE_QUERY: Mapping[str, str] = {"applicationId": APPLICATION_ID, "lang": LANGUAGE}
 
 # 登入後的請求另帶的 header（登入、續期與 auth/check 之外的 API 共用）。
-CLIENT_HEADERS: Mapping[str, str] = {"X-Client-Program": "TW_EC", "X-Language-Code": LANGUAGE}
+CLIENT_HEADERS: Mapping[str, str] = {"X-Client-Program": "US_EC", "X-Language-Code": LANGUAGE}
 
 AUTH_LOGIN_PATH = "/api/v1/auth/login"
 AUTH_CHECK_PATH = "/api/v1/auth/check"
@@ -265,7 +265,7 @@ def cad_log_body(entry: CadLogEntry) -> dict[str, object]:
         "pack": "",
         "currencyCode": entry.currency,
         "makerCd": ref.brand_code,
-        "days": f"{days}天" if days is not None else "",
+        "days": f"{days} days" if days is not None else "",
         "makerName": entry.brand_name,
         "campaignEndDate": "",
         "siteId": APPLICATION_ID,
@@ -279,11 +279,11 @@ def cad_log_body(entry: CadLogEntry) -> dict[str, object]:
 
 # -- RapidDesign 的同源 API（`Host.SITE`）：不送 Authorization，伺服器只看 body 的 userId -----------
 
-RAPIDDESIGN_CAD_PATH = "/vona2/pc/system/api/cadDownload/"
-RAPIDDESIGN_INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry/"
+RAPIDDESIGN_CAD_PATH = "/vona2/pc/system/api/cadDownload"
+RAPIDDESIGN_INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry"
 
 # 網站自己的來源網址；固定的正式網址，不隨 `host_overrides` 改變（覆寫只作用在請求的網址）。
-SITE_ORIGIN = "https://tw.misumi-ec.com"
+SITE_ORIGIN = "https://us.misumi-ec.com"
 
 
 def rapiddesign_headers(series_code: str) -> dict[str, str]:
@@ -327,10 +327,10 @@ _CADENAS_VALIDATE_FIXED: tuple[tuple[str, str], ...] = (
 _CADENAS_GENERATE_FIXED: tuple[tuple[str, str], ...] = (
     ("downloadflags", "ZIP"),
     ("firm", "misumi"),
-    ("language", "taiwanese"),
+    ("language", "english"),
     (
         "ok_url",
-        "https://tw.misumi-ec.com/vona2/cad-download/cadenas.html?xmlfile=<%download_xml%>",
+        "https://us.misumi-ec.com/vona2/cad-download/cadenas.html?xmlfile=<%download_xml%>",
     ),
 )
 

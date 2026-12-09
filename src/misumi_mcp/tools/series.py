@@ -182,7 +182,7 @@ def register_series_tools(
             return {
                 "auto": None,
                 "reason": "unknown",
-                "message": "暫時無法判斷 CAD 能不能自動下載。可以直接呼叫 download_cad，或稍後再試。",
+                "message": "CAD availability could not be determined. Try download_cad, or check again later.",
             }
         if cad.auto:
             return {"auto": True, "provider": cad.provider}
@@ -238,13 +238,13 @@ def register_series_tools(
 
     @mcp.tool()
     async def get_series(series_code: str) -> dict:
-        """讀取一個系列的規格欄與可選值，以及它有沒有 3D CAD。
+        """Read a MISUMI US series, its specifications and CAD availability.
 
-        series_code 是 search_parts 取得的系列代碼。回傳系列名稱、品牌、分類、has_3d_cad、
-        specs（每個規格欄的 spec_code、名稱、單位、可選的 values；子值的 label 是「父值 / 子值」；
-        可輸入數值的欄位另有 numeric.ranges 的 min／max／step），以及規格表的純文字摘要
-        spec_summary。要依規格組出完整型號，用 resolve_part_number。
-        """
+        series_code comes from search_parts. Returns the English series name,
+        brand, category, has_3d_cad, specification codes, native units, available
+        values and numeric min/max/step ranges, plus spec_summary text. Child
+        values may be labeled parent / child. Use resolve_part_number to select
+        specifications and obtain a complete part number."""
         series_code = series_code.strip()
         try:
             detail = await api.series_detail(series_code)
@@ -285,23 +285,16 @@ def register_series_tools(
         specs: dict[str, str | int | float] | None = None,
         part_number: str | None = None,
     ) -> dict:
-        """依規格值逐步縮小一個系列，直到得到完整型號。
+        """Configure a MISUMI US series to obtain a complete part number.
 
-        series_code 是系列代碼。specs 是「規格欄代碼 → 值」：離散欄的值可以是值代碼或完全相同
-        的顯示文字（子值寫成「父值 / 子值」，子值文字在該欄唯一時可只寫子值）；可輸入數值的欄
-        位（尺寸、加工選項）的值是數字或數字字串，必須在允許的範圍與間隔內。加工選項的代碼
-        （例如追加加工的欄位）也放在 specs：型號還沒完整時它們暫時不會套用，回應的
-        deferred_specs 列出這些代碼，型號完整後才會檢查並套用。part_number 可以是不完整的型號
-        （例如型號前綴），用來確認它是否完整、還缺哪些選擇。
-
-        回傳 complete。完整時給 part_number、brand_code、numeric_specs（數值型加工選項與
-        尺寸）、option_specs（清單型加工選項，可用 specs 指定）與 CAD 能否自動下載（cad）；
-        不完整時給 selected_specs（你已選定的）、open_specs（仍可選，附可選值，超過 30 個只列
-        前 30 個並以 more_count 說明）、fixed_specs（只剩一個值）、numeric_specs（可輸入數值的
-        欄位與範圍）、剩 10 筆以內時的 candidates，以及推斷出來的 dependent_specs（範圍受你的
-        輸入影響、很可能是還需要給值的後續選項）。輸入有問題時回傳 error 與 problem，並附上
-        可選值或允許範圍。
-        """
+        Supply series_code and optionally an incomplete part_number. specs maps
+        codes to discrete value codes or exact labels, or numeric dimensions in
+        the returned native units and allowed ranges/steps. Do not convert inch
+        and metric values implicitly. Machining options may be deferred until the
+        base part is complete. A complete result includes part_number, brand_code,
+        numeric_specs, option_specs and CAD availability. Otherwise use selected,
+        open, fixed and dependent specifications and candidates to refine the
+        selection. Invalid inputs report error/problem and permitted values."""
         series_code = series_code.strip()
         wanted = dict(specs or {})
         part_number = (part_number or "").strip() or None

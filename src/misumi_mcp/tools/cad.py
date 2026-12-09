@@ -46,8 +46,8 @@ def register_cad_tools(mcp: FastMCP, cad: CadService, login_page: LoginPage) -> 
             response["login_url"] = await login_page.ensure_started()
         except LoginPageUnavailable as unavailable:
             response["error"] += (
-                f" 另外，本機登入頁無法啟動（{unavailable}），所以沒有 login_url：請確認 "
-                "MISUMI_MCP_AUTH_BIND_PORT 指定的埠沒有被其他程式占用，或不指定埠後重新啟動。"
+                f" The local sign-in page could not start ({unavailable}). Check "
+                "MISUMI_MCP_AUTH_BIND_PORT or restart without a fixed port."
             )
         return response
 
@@ -57,24 +57,18 @@ def register_cad_tools(mcp: FastMCP, cad: CadService, login_page: LoginPage) -> 
         format: Literal["solidworks", "step_ap214"] = "solidworks",
         series_code: str | None = None,
     ) -> dict:
-        """下載完整型號的 3D CAD 檔到本機，回傳檔案路徑。
+        """Download CAD for a complete MISUMI US part number to local files.
 
-        part_number 是完整型號（用 resolve_part_number 取得；不是完整型號時回
-        part_incomplete）。format 是 solidworks（預設，SolidWorks 原生檔）或 step_ap214。
-        型號屬於多個系列時回 ambiguous_series 與 series_candidates，請以 series_code 指定其中
-        一個。需要先 login，並且真人已在登入頁勾選要用到的 CAD 條款，否則回錯誤與
-        missing_terms、login_url。
-
-        成功時 status 是 downloaded：main_file 是主檔（組合件是 .sldasm，否則是 .sldprt 或
-        .stp）的絕對路徑，files 是所有解出的檔案，zip_path 是原始 zip，provider 是產生 CAD 的
-        服務。路徑只在執行這個 server 的機器上有效。無法自動下載時 status 是 manual：reason
-        是原因，message 說明，misumi_url 與 vendor_url（已知時）是給真人手動下載的網址，請轉
-        告真人，不要嘗試其他方式取得。檔案被其他程式（例如 SolidWorks）開著時回 path 與請真人
-        關閉的錯誤。
-        """
+        format is solidworks (default) or step_ap214. Supply series_code when the
+        part belongs to multiple series. Requires a US login and the user's consent
+        to the applicable CAD terms on the local login page. A downloaded result
+        provides main_file, files, zip_path and provider. A manual result provides
+        reason and US product/vendor links: give these to the user without trying
+        another download route. Unapproved CADENAS scripts remain disabled. File
+        paths refer to the machine running this server."""
         pn = part_number.strip()
         if not pn:
-            return {"error": "part_number 不可以是空的。"}
+            return {"error": "part_number must not be empty."}
         try:
             result = await cad.download(pn, CadFormat(format), (series_code or "").strip() or None)
         except TermsMissing as exc:

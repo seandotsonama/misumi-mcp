@@ -310,7 +310,7 @@ async def test_manual_response_carries_reason_message_misumi_url_and_vendor_url(
     assert result["status"] == "manual"
     assert result["reason"] == "fixed_reference_only"
     assert isinstance(result["message"], str) and result["message"]
-    assert result["misumi_url"].startswith("https://tw.misumi-ec.com/vona2/detail/")
+    assert result["misumi_url"].startswith("https://us.misumi-ec.com/vona2/detail/")
     assert result["vendor_url"] is None
 
 
@@ -471,7 +471,7 @@ BLOCKED_HTML = Reply(
 
 
 def assert_product_page_url(result: dict) -> None:
-    assert result["misumi_url"].startswith("https://tw.misumi-ec.com/vona2/detail/")
+    assert result["misumi_url"].startswith("https://us.misumi-ec.com/vona2/detail/")
     assert "ProductCode=SFJ6-100" in result["misumi_url"]
 
 

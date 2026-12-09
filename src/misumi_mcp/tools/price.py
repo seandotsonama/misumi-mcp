@@ -15,7 +15,7 @@ from misumi_mcp.config import StateBusy
 from misumi_mcp.tools.errors import AmbiguousBrand, error_response
 
 NO_CUSTOMER_PRICING_MESSAGE = (
-    "目前登入的帳號沒有客戶價，回應的價格是定價（標準價），不是這個帳號的專屬價格。"
+    "No customer-specific price is available for this account; these are list prices."
 )
 
 
@@ -75,26 +75,22 @@ def register_price_tools(mcp: FastMCP, api: MisumiApi, auth: AuthSession) -> Non
     async def get_price(
         part_number: str, quantities: list[Quantity], brand_code: str | None = None
     ) -> dict:
-        """查詢完整型號在各個數量下的單價、含稅單價、金額、出貨天數與可訂購數量。
+        """Query MISUMI US prices, availability and shipping days for a complete part.
 
-        part_number 是完整型號（用 resolve_part_number 取得）。quantities 是要查的數量清單
-        （每個都是正整數），一次請求查完，數量折扣階梯用多個數量探測。brand_code 是品牌代碼
-        （resolve_part_number、search_parts 的回應都有）；沒給時由型號查出，型號屬於多個品牌時
-        回 ambiguous_brand 與 brand_codes，請指定其中一個。
-
-        price_basis 說明價格的基礎：customer 是目前登入帳號的客戶價（可能含折扣，
-        discount_rate 有值），list 是定價（標準價，沒有登入或帳號沒有客戶價時）。帳號沒有客戶價時
-        回應另有 message 說明。金額與比率是十進位數的字串；每一筆的 messages 是 MISUMI 對那個
-        數量的提示（例如超過可訂購數量）。有保存登入但登入過期時不會改用定價：MISUMI 拒絕續期
-        回請重新 login 的錯誤，續期沒有完成（連線失敗、逾時）回可稍後再試的錯誤。
-        """
+        quantities is a nonempty list of positive integers. brand_code is optional
+        unless the part belongs to multiple brands. price_basis is customer or list;
+        currency is returned explicitly (US prices use USD). Monetary values and
+        rates are decimal strings. Each line includes unit price, tax-inclusive
+        price, amount, days_to_ship, orderable_qty and MISUMI messages. An expired
+        stored session must be refreshed or reauthenticated; it does not silently
+        fall back to anonymous pricing. Prices and availability can change."""
         part_number = part_number.strip()
         if not part_number:
-            return {"error": "part_number 不可以是空的。"}
+            return {"error": "part_number must not be empty."}
         if not quantities:
-            return {"error": "quantities 至少要有一個數量。"}
+            return {"error": "quantities must contain at least one quantity."}
         if any(isinstance(q, bool) or q < 1 for q in quantities):
-            return {"error": "quantities 的每個數量都必須是 1 以上的整數。"}
+            return {"error": "Each quantity must be an integer of at least 1."}
         brand = (brand_code or "").strip() or None
 
         try:

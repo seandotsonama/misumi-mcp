@@ -32,7 +32,7 @@ ORDER_DIR = f"/partserver/preview/{ORDER_NO}"
 XML_PATH = ORDER_DIR + "/download.xml"
 ZIP_NAME = f"PARTserver{ORDER_NO}.zip"
 ZIP_PATH = f"{ORDER_DIR}/{ZIP_NAME}"
-CONFIRM_PAGE = "https://tw.misumi-ec.com/vona2/cad-download/cadenas.html"
+CONFIRM_PAGE = "https://us.misumi-ec.com/vona2/cad-download/cadenas.html"
 MAX_AGE_HEADER = "max-age=3600"
 XML_HEADERS = {"Content-Type": "application/xml; charset=utf-8"}
 ZIP_HEADERS = {"Content-Type": "application/zip"}
@@ -44,7 +44,7 @@ BRAND = "MSM1"
 PRJ = "/metric/34_cylinders/mgclf_asmtab.prj"
 PRJ_BARE = PRJ.lstrip("/")
 DETAIL_URL = (
-    "https://tw.misumi-ec.com/vona2/detail/110300364370/"
+    "https://us.misumi-ec.com/vona2/detail/110300364370/"
     "?ProductCode=MGCLB12-10&HissuCode=MGCLB12-10"
 )
 PART_STRING = (

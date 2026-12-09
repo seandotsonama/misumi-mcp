@@ -1,6 +1,6 @@
 """MISUMI RapidDesign（`cadSiteType` 7）的 HTTP 端點。
 
-事實來源是 `docs/misumi-site-facts.md`。伺服器只看 body 的 `userId`，所以請求不帶
+事實來源是 `docs/misumi-us-site-facts.md`。伺服器只看 body 的 `userId`，所以請求不帶
 Authorization、cookie 或 sessionId。
 """
 
@@ -43,9 +43,12 @@ class RapidDesignClient:
             ep.rapiddesign_cad_body(brand_code, product_code, format_type, user_id),
         )
         reception_code = body.get("receptionCode")
-        if not isinstance(reception_code, str) or not reception_code:
-            raise UpstreamError(host_of(resp), resp.status, "response has no receptionCode")
         output_path = _output_path(body)
+        if not isinstance(reception_code, str) or not reception_code:
+            if output_path is None:
+                raise UpstreamError(host_of(resp), resp.status, "response has no receptionCode")
+            # The US frontend accepts a ready file without a polling ticket.
+            reception_code = ""
         register_redaction(reception_code)
         _register_output_path(output_path)
         return RdTicket(reception_code, output_path)

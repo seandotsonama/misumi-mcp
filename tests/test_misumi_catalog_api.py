@@ -57,8 +57,8 @@ async def test_suggest_returns_each_part_number_hit_with_its_series_and_brand(
     assert sent["keyword"] == "SFJ6-100" and sent["count"] == "5", (
         "the keyword and count were not sent to the suggest endpoint"
     )
-    assert sent["applicationId"] == APPLICATION_ID and sent["lang"] == "CHI", (
-        "a catalog request did not carry applicationId and lang=CHI"
+    assert sent["applicationId"] == APPLICATION_ID and sent["lang"] == "ENG", (
+        "a catalog request did not carry applicationId and lang=ENG"
     )
 
 

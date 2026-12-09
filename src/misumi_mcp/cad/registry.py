@@ -81,7 +81,7 @@ class ProviderRegistry:
         if provider is None:
             return ManualVerdict(
                 ManualReason.UNSUPPORTED_SITE_TYPE,
-                "這個型號的 CAD 由目前尚未支援自動下載的 CAD 服務提供，請真人用商品頁下載。",
+                "This US CAD provider is not supported automatically. Download from the US product page.",
                 vendor_url_from(info),
             )
         result = provider.assess(info)
@@ -112,12 +112,12 @@ class ProviderRegistry:
         if has_3d or any(info.fixed_3d_files for _, info in candidates):
             return ManualVerdict(
                 ManualReason.FIXED_REFERENCE_ONLY,
-                "這個型號只有固定的 3D 參考檔，無法確認它對應的型號，所以不自動下載。"
-                "請真人用商品頁確認並下載。",
+                "Only a fixed 3D reference is available; its exact part number cannot be verified. "
+                "Review and download it from the US product page.",
                 None,
             )
         return _no_cad()
 
 
 def _no_cad() -> ManualVerdict:
-    return ManualVerdict(ManualReason.NO_CAD, "這個型號沒有 3D CAD 檔可以下載。", None)
+    return ManualVerdict(ManualReason.NO_CAD, "No 3D CAD download is available for this part.", None)

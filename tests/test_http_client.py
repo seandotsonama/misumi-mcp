@@ -220,7 +220,7 @@ async def test_every_request_carries_the_fixed_browser_identity(make_client, ups
     assert "HeadlessChrome" not in user_agent
     assert "aiohttp" not in user_agent.lower(), "the library default User-Agent leaked through"
     for record in seen:
-        assert "zh-TW" in record.headers.get("accept-language", ""), "Accept-Language is not zh-TW"
+        assert "en-US" in record.headers.get("accept-language", ""), "Accept-Language is not zh-TW"
 
 
 # 連線上限（http_connect_timeout_seconds）沒有在這裡重現：loopback 上的連線不會逾時，

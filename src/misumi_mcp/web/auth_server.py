@@ -47,26 +47,26 @@ _SECURITY_HEADERS = {
     "Content-Security-Policy": "frame-ancestors 'none'; default-src 'self'",
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
-    # 官方原文連結不能帶出含一次性識別的網址。
+    # Read official terms連結不能帶出含一次性識別的網址。
     "Referrer-Policy": "no-referrer",
 }
 
-_PAGE_TITLE = "登入 MISUMI"
+_PAGE_TITLE = "Sign in to MISUMI US"
 
-# 密碼說明的內容就是 session.json 與 terms.json 實際保存的欄位；兩者改變時這段文字一起改。
 _PASSWORD_NOTICE = (
-    "密碼只在你按下『登入』時，由 misumi-mcp 經 HTTPS 轉送給 MISUMI 一次，不會存檔、"
-    "不會寫入記錄，也不會經過 AI。本機只保存 MISUMI 核發的登入 token（含續期用的 token）"
-    "與到期時間、你的 MISUMI 使用者代碼，以及條款同意的日期，存在 misumi-mcp 的資料目錄；"
-    "帳號與密碼都不保存。登出會刪除保存的 token。"
+    "When you click Sign in, this local server sends your credentials once over HTTPS "
+    "to MISUMI US. Your password is not stored, logged, or sent to the AI. US session "
+    "tokens, expiration, user code, and consent dates are stored in owner-only local "
+    "files. Tokens are not encrypted. Sign out to delete the stored US session. "
+    "Taiwan credentials and consent are never imported."
 )
 _PLAIN_HTTP_WARNING = (
-    "這個登入網頁的網址不是 https：帳號與密碼會以明文經過遠端的轉接才到達 misumi-mcp。"
+    "This remote login relay does not use HTTPS. Credentials would cross it in clear text."
 )
 
 # 固定的 404 本文：不含請求的路徑、送出的識別值或正確的一次性識別。
 _NOT_FOUND_BODY = (
-    '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     f"<title>{_PAGE_TITLE}</title></head><body>"
     f"<h1>{_PAGE_TITLE}</h1><p>{html.escape(NOT_FOUND_MESSAGE)}</p></body></html>"
 )
@@ -115,9 +115,9 @@ class AuthServer:
             await web.TCPSite(runner, _LOOPBACK, self._bind_port or 0).start()
         except OSError as exc:
             await runner.cleanup()
-            where = f"埠 {self._bind_port}" if self._bind_port else "臨時埠"
+            where = f"port {self._bind_port}" if self._bind_port else "an available port"
             raise LoginPageUnavailable(
-                f"無法在 {_LOOPBACK} 的{where}啟動本機登入頁：{exc}"
+                f"Cannot start the local sign-in page at {_LOOPBACK} on {where}: {exc}"
             ) from exc
         self._runner = runner
         self._port = runner.addresses[0][1]
@@ -181,12 +181,12 @@ class AuthServer:
         if not login_id or not password:
             _log.info("Login form rejected: missing field")
             return await self._failed_page(
-                400, _LoginResult("rejected_input", "請輸入帳號與密碼。"), None, login_id
+                400, _LoginResult("rejected_input", "Enter your MISUMI US login ID and password."), None, login_id
             )
         if len(login_id) > _MAX_FIELD_LENGTH or len(password) > _MAX_FIELD_LENGTH:
             _log.info("Login form rejected: field too long")
             return await self._failed_page(
-                400, _LoginResult("rejected_input", "帳號或密碼太長。"), None, ""
+                400, _LoginResult("rejected_input", "The login ID or password is too long."), None, ""
             )
 
         outcome = await self._auth.login(login_id, password)
@@ -194,43 +194,43 @@ class AuthServer:
         if isinstance(outcome, LoggedIn):
             terms_result = await self._record_terms(outcome.user_code, selected)
             _log.info("Login form: logged in; terms selected=%d", len(selected))
-            # 條款寫入已經因為 terms.lock 被占用而失敗；狀態列再讀一次會在同一把鎖上再等一次逾時。
+            # 條款寫入已經因為 terms-us.lock 被占用而失敗；狀態列再讀一次會在同一把鎖上再等一次逾時。
             # 登入已經成功，所以直接顯示「已登入」（不含到期時間）。
             status = None if terms_result.failed else await self._read_status()
             return self._render(
                 200,
                 "login-ok",
                 status,
-                login=_LoginResult("ok", "登入成功。"),
+                login=_LoginResult("ok", "Signed in successfully."),
                 terms=terms_result,
             )
 
         if isinstance(outcome, InvalidCredentials):
-            login_result = _LoginResult("invalid_credentials", "帳號或密碼不正確，請再試一次。")
+            login_result = _LoginResult("invalid_credentials", "The login ID or password was not accepted. Please try again.")
             _log.info("Login form: invalid credentials")
         else:
             assert isinstance(outcome, Failed)
-            login_result = _LoginResult("failed", f"登入沒有完成：{outcome.reason}")
+            login_result = _LoginResult("failed", f"Sign-in did not complete: {outcome.reason}")
             _log.info("Login form: login failed")
-        terms_result = _TermsResult("info", "登入沒有成功，沒有記錄任何條款。")
+        terms_result = _TermsResult("info", "Sign-in failed; no consent was recorded.")
         return await self._failed_page(200, login_result, terms_result, login_id)
 
     async def _record_terms(self, user_code: str, selected: list[TermId]) -> _TermsResult:
         """登入成功後記錄所勾選的條款。"""
         if not selected:
-            return _TermsResult("info", "沒有勾選任何條款，沒有記錄同意。")
+            return _TermsResult("info", "No terms were selected; no consent was recorded.")
         try:
             await self._terms.accept(user_code, selected, self._clock.now())
         except (StateBusy, OSError) as exc:
             _log.warning("Recording the terms failed: %s", type(exc).__name__)
             return _TermsResult(
                 "error",
-                "登入成功，但條款同意沒有記錄成功。請按下方的「補同意條款」，重新輸入帳號與密碼"
-                "再送出一次。",
+                "Signed in, but consent could not be saved. Choose Review CAD terms, "
+                "then sign in again and select the terms you accept.",
                 failed=True,
             )
-        names = "、".join(TERMS_CATALOG[t].title for t in selected)
-        return _TermsResult("ok", f"已記錄同意：{names}。")
+        names = ", ".join(TERMS_CATALOG[t].title for t in selected)
+        return _TermsResult("ok", f"Consent recorded: {names}.")
 
     # -- 頁面 -----------------------------------------------------------------------
 
@@ -349,7 +349,7 @@ def _render_page(
         attrs += f' data-auto-close-ms="{AUTO_CLOSE_DELAY_MS}"'
     parts = [
         "<!doctype html>",
-        '<html lang="zh-Hant"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{_PAGE_TITLE}</title>",
         '<link rel="stylesheet" href="style.css">',
@@ -360,30 +360,29 @@ def _render_page(
     ]
     if state == "relogin":
         parts.append(
-            '<div id="relogin-note" class="box notice">要補同意條款，請重新輸入 MISUMI 帳號與'
-            "密碼並勾選條款；條款只會和一次成功的登入一起記錄。</div>"
+            '<div id="relogin-note" class="box notice">To record CAD consent, sign in again with '
+            "your MISUMI US account and select the terms you accept.</div>"
         )
     if state == "expired-unconfirmed":
         parts.append(
-            '<div id="expired-note" class="box warn">續期沒有完成（無法連到 MISUMI、逾時，或暫時'
-            "被限速或封鎖），目前無法確認登入能否延續。可以在下方重新輸入帳號與密碼登入，或稍後"
-            "重新整理此頁再確認。</div>"
+            '<div id="expired-note" class="box warn">Session refresh did not complete. '
+            "Sign in again below, or refresh this page later to check the session.</div>"
         )
     if login is not None:
         parts.append(_login_result_box(login))
     if terms is not None:
         parts.append(_terms_result_box(terms))
     if state == "login-ok":
-        parts.append('<p id="login-done" class="box ok">已登入，可以關閉此頁。</p>')
+        parts.append('<p id="login-done" class="box ok">Signed in. You can close this page.</p>')
         if auto_close:
-            parts.append('<p id="auto-close-note" class="note">此頁將嘗試在幾秒後自動關閉。</p>')
+            parts.append('<p id="auto-close-note" class="note">This page will try to close automatically in a few seconds.</p>')
     if state == "logged-in":
         parts.append(_terms_status_box(status))
     if state == "logged-in" or terms_failed:
         parts.append(_relogin_link())
     if state in _FORM_STATES:
         parts.append(
-            '<div id="password-notice" class="box notice"><strong>密碼如何處理：</strong>'
+            '<div id="password-notice" class="box notice"><strong>How your credentials are handled: </strong>'
             f"{html.escape(_PASSWORD_NOTICE)}</div>"
         )
         if plain_http_warning:
@@ -400,42 +399,42 @@ def _status_box(status: LoginStatus | None, *, assume_logged_in: bool) -> str:
     if status is not None and status.logged_in:
         expires = _format_moment(status.expires_at)
         return (
-            '<div id="login-status" class="box ok">目前狀態：已登入（到期時間 '
-            f"{html.escape(expires)}）。</div>"
+            '<div id="login-status" class="box ok">Signed in (expires '
+            f"{html.escape(expires)}).</div>"
         )
     if status is not None and status.state is LoginState.EXPIRED_UNCONFIRMED:
         expires = _format_moment(status.expires_at)
         return (
-            '<div id="login-status" class="box warn">目前狀態：登入已過期，暫時無法確認'
-            f"（保存的到期時間 {html.escape(expires)}）。</div>"
+            '<div id="login-status" class="box warn">Session expired; refresh status is unconfirmed '
+            f"(stored expiration {html.escape(expires)}).</div>"
         )
     if assume_logged_in:
         # 剛登入成功，但保存的登入狀態讀不到：到期時間未知。
-        return '<div id="login-status" class="box ok">目前狀態：已登入。</div>'
+        return '<div id="login-status" class="box ok">Signed in.</div>'
     if status is None:
-        return '<div id="login-status" class="box">目前無法讀取登入狀態。</div>'
-    return '<div id="login-status" class="box">目前狀態：尚未登入。</div>'
+        return '<div id="login-status" class="box">Unable to read the sign-in status.</div>'
+    return '<div id="login-status" class="box">Not signed in.</div>'
 
 
 def _login_result_box(login: _LoginResult) -> str:
     css = "ok" if login.outcome == "ok" else "error"
     return (
         f'<div id="login-result" class="box {css}" data-outcome="{login.outcome}">'
-        f"<strong>登入結果：</strong>{html.escape(login.message)}</div>"
+        f"<strong>Sign-in result: </strong>{html.escape(login.message)}</div>"
     )
 
 
 def _terms_result_box(terms: _TermsResult) -> str:
     css = terms.kind if terms.kind in ("ok", "error") else ""
     return (
-        f'<div id="terms-result" class="box {css}"><strong>條款記錄結果：</strong>'
+        f'<div id="terms-result" class="box {css}"><strong>Consent result: </strong>'
         f"{html.escape(terms.message)}</div>"
     )
 
 
 def _relogin_link() -> str:
     # 相對於目前頁面所在的目錄：結果頁的網址是 .../login，`?relogin=1` 要回到 .../ 才有頁面。
-    return '<p><a id="relogin" href="./?relogin=1">補同意條款（需重新輸入帳密）</a></p>'
+    return '<p><a id="relogin" href="./?relogin=1">Review CAD terms (sign in again)</a></p>'
 
 
 def _terms_status_box(status: LoginStatus | None) -> str:
@@ -447,11 +446,11 @@ def _terms_status_box(status: LoginStatus | None) -> str:
         if term_id in accepted_terms:
             moment = accepted_at.get(term_id)
             date = f"（{_format_date(moment)}）" if moment is not None else ""
-            rows.append(f"<li>{title}：已同意{date}</li>")
+            rows.append(f"<li>{title}: accepted{date}</li>")
         else:
-            rows.append(f"<li>{title}：尚未同意</li>")
+            rows.append(f"<li>{title}: not accepted</li>")
     return (
-        '<div id="terms-status" class="box"><strong>CAD 資料使用條款：</strong><ul>'
+        '<div id="terms-status" class="box"><strong>CAD terms: </strong><ul>'
         + "".join(rows)
         + "</ul></div>"
     )
@@ -464,7 +463,7 @@ def _form(status: LoginStatus | None, login_id: str) -> str:
         info = TERMS_CATALOG[term_id]
         accepted = accepted_at.get(term_id)
         date = (
-            f' <span class="date">（已於 {_format_date(accepted)} 同意）</span>'
+            f' <span class="date">(accepted {_format_date(accepted)})</span>'
             if accepted is not None
             else ""
         )
@@ -474,20 +473,20 @@ def _form(status: LoginStatus | None, login_id: str) -> str:
             f"{html.escape(info.title)}</label>{date}"
             f'<div class="desc">{html.escape(info.description)} '
             f'<a href="{html.escape(info.url, quote=True)}" target="_blank" '
-            'rel="noopener noreferrer">官方原文</a></div>'
+            'rel="noopener noreferrer">Read official terms</a></div>'
             "</div>"
         )
     return (
         '<form id="login-form" method="post" action="login" autocomplete="off">'
-        '<label class="field" for="login_id">帳號</label>'
+        '<label class="field" for="login_id">MISUMI US login ID</label>'
         '<input type="text" id="login_id" name="login_id" maxlength="128" '
         f'value="{html.escape(login_id, quote=True)}" required>'
-        '<label class="field" for="password">密碼</label>'
+        '<label class="field" for="password">Password</label>'
         '<input type="password" id="password" name="password" maxlength="128" required>'
-        "<fieldset><legend>CAD 資料使用條款（可以不勾選，之後下載 CAD 前再補）</legend>"
+        "<fieldset><legend>CAD terms (optional now; required for applicable downloads)</legend>"
         + "".join(rows)
         + "</fieldset>"
-        '<button type="submit">登入</button>'
+        '<button type="submit">Sign in</button>'
         "</form>"
     )
 
@@ -498,5 +497,5 @@ def _format_date(moment: datetime) -> str:
 
 def _format_moment(moment: datetime | None) -> str:
     if moment is None:
-        return "未知"
+        return "unknown"
     return f"{moment.astimezone(timezone.utc):%Y-%m-%d %H:%M} UTC"

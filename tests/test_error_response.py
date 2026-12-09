@@ -42,7 +42,7 @@ from misumi_mcp.tools.errors import error_response
 
 UNTIL = datetime(2026, 11, 13, 1, 30, tzinfo=timezone.utc)
 RETRY_AT = datetime(2026, 11, 13, 2, 0, tzinfo=timezone.utc)
-PAGE = "https://tw.misumi-ec.com/vona2/detail/110300900101/?ProductCode=CXSL6-10&HissuCode=CXSL6-10"
+PAGE = "https://us.misumi-ec.com/vona2/detail/110300900101/?ProductCode=CXSL6-10&HissuCode=CXSL6-10"
 
 
 def _instant(value: str) -> datetime:
@@ -59,7 +59,7 @@ def _check_terms_missing(resp, _exc) -> None:
 
 
 def _check_blocked(resp, _exc) -> None:
-    assert resp["host"] == "tw.misumi-ec.com"
+    assert resp["host"] == "us.misumi-ec.com"
     assert _instant(resp["blocked_until"]) == UNTIL
 
 
@@ -103,7 +103,7 @@ def _check_part_mismatch(resp, _exc) -> None:
 
 
 def _check_upstream_without_status(resp, _exc) -> None:
-    assert resp["host"] == "tw.misumi-ec.com"
+    assert resp["host"] == "us.misumi-ec.com"
     assert "status" not in resp
 
 
@@ -148,7 +148,7 @@ ERROR_ROWS = [
         id="terms-missing",
     ),
     pytest.param(
-        lambda: Blocked("tw.misumi-ec.com", "akamai", UNTIL), _check_blocked, id="blocked"
+        lambda: Blocked("us.misumi-ec.com", "akamai", UNTIL), _check_blocked, id="blocked"
     ),
     pytest.param(lambda: RateLimited(RETRY_AT), _check_rate_limited, id="rate-limited"),
     pytest.param(
@@ -203,7 +203,7 @@ ERROR_ROWS = [
         id="part-mismatch",
     ),
     pytest.param(
-        lambda: UpstreamError("tw.misumi-ec.com", None, "synthetic"),
+        lambda: UpstreamError("us.misumi-ec.com", None, "synthetic"),
         _check_upstream_without_status,
         id="upstream-without-status",
     ),
@@ -213,7 +213,7 @@ ERROR_ROWS = [
         id="upstream-with-status",
     ),
     pytest.param(
-        lambda: CadStepFailed(cause=Blocked("tw.misumi-ec.com", "akamai", UNTIL), misumi_url=PAGE),
+        lambda: CadStepFailed(cause=Blocked("us.misumi-ec.com", "akamai", UNTIL), misumi_url=PAGE),
         _check_cad_step_failed_blocked,
         id="cad-step-failed-blocked",
     ),

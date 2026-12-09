@@ -52,24 +52,21 @@ def register_search_tools(mcp: FastMCP, api: MisumiApi) -> None:
         specs: dict[str, list[str]] | None = None,
         page: int = 1,
     ) -> dict:
-        """以關鍵字、型號或分類代碼搜尋 MISUMI 台灣的零件系列。
+        """Search MISUMI US by English keyword, part number or category code.
 
-        keyword 是型號或關鍵字（MISUMI 用語，例如「線性襯套」而不是「線性軸承」）；
-        category_code 是 browse_categories 取得的分類代碼，可以和 keyword 擇一或並用。
-        specs 是規格篩選：規格欄代碼對應可選值代碼的清單（同欄多值是 OR，不同欄是 AND）。
-        代碼只能用前一次 search_parts 回應中 spec_filters 列出的欄位與值（不是 get_series 的
-        規格代碼）；不在其中的代碼會回傳錯誤。page 從 1 開始。
-
-        keyword 剛好是 MISUMI 的完整型號時，回傳 part_numbers（型號與品牌）和它所屬的
-        series；否則回傳 series 清單、total_count、page、has_next_page 與可用的篩選 spec_filters。找到系列後，
-        用 get_series 看規格欄，用 resolve_part_number 組出完整型號。
-        """
+        Supply keyword and/or category_code from browse_categories. specs maps
+        specification codes to lists of values from a previous search_parts
+        response's spec_filters (not get_series); values in one field are ORed.
+        page starts at 1. An exact part-number match returns part_numbers and its
+        series. Other searches return series, pagination and spec_filters. Use
+        get_series and resolve_part_number to configure a part. Keep the units
+        returned by MISUMI; never silently convert inch and metric specifications."""
         keyword = (keyword or "").strip() or None
         category_code = (category_code or "").strip() or None
         if keyword is None and category_code is None:
-            return {"error": "請提供 keyword（關鍵字或型號）或 category_code（分類代碼）。"}
+            return {"error": "Provide keyword (an English keyword or part number) or category_code."}
         if page < 1:
-            return {"error": "page 必須是 1 以上的整數。"}
+            return {"error": "page must be an integer of at least 1."}
         filters = {code: tuple(values) for code, values in (specs or {}).items() if values}
 
         try:
@@ -117,13 +114,12 @@ def register_search_tools(mcp: FastMCP, api: MisumiApi) -> None:
 
     @mcp.tool()
     async def browse_categories(category_code: str | None = None) -> dict:
-        """瀏覽 MISUMI 的分類樹，找到 search_parts 要用的分類代碼。
+        """Browse the MISUMI US category tree in English.
 
-        不帶參數：回傳大分類，各自附上下一層的子分類（代碼與名稱）。
-        指定分類代碼：回傳該分類的直接子分類（代碼與名稱）和 is_leaf。is_leaf 只對你指定的
-        這個分類有意義；子分類是不是最底層，要以它的代碼再呼叫一次才知道。
-        is_leaf 為 true 的分類是最底層，可以直接當 search_parts 的 category_code。
-        """
+        With no category_code, return top-level categories and their children.
+        With a code, return that category's direct children and is_leaf. A leaf
+        category can be passed to search_parts; non-leaf categories also search
+        their descendants."""
         category_code = (category_code or "").strip() or None
         try:
             tree = await api.category_tree(category_code)
@@ -140,14 +136,12 @@ def register_search_tools(mcp: FastMCP, api: MisumiApi) -> None:
         node = next((c for c in tree if c.category_code == category_code), tree[0])
         if node.is_leaf:
             message = (
-                f"{node.category_code} 是最底層的分類，沒有子分類，可以直接當 search_parts 的 "
-                "category_code。"
+                f"{node.category_code} is a leaf category. Use it as category_code in search_parts."
             )
         else:
             message = (
-                f"{node.category_code} 還有下一層子分類，不是最底層。子分類是否為最底層要以"
-                "它的代碼再呼叫 browse_categories 確認；這個分類本身也可以當 search_parts 的 "
-                "category_code，會彙總底下所有子分類的系列。"
+                f"{node.category_code} has subcategories. Call browse_categories with a child code "
+                "to inspect it, or search this parent code to include its descendants."
             )
         return {
             "category_code": node.category_code,
@@ -176,11 +170,11 @@ async def _validate_filters(api: MisumiApi, query: SeriesQuery, result: SeriesPa
 
 def _empty_suggestion(total_count: int, page: int, filtered: bool) -> str:
     if total_count > 0:
-        return f"第 {page} 頁超過範圍，總共 {total_count} 筆。請改用較小的 page。"
+        return f"Page {page} is out of range for {total_count} results. Use a smaller page."
     hints = [
-        "請改用其他關鍵字（MISUMI 的用語，例如「線性襯套」而不是「線性軸承」）或型號前綴",
-        "或用 browse_categories 找分類代碼，再以 category_code 搜尋",
+        "Try another English keyword or a part-number prefix",
+        "or use browse_categories to find a category_code to search",
     ]
     if filtered:
-        hints.insert(1, "或放寬 specs 的規格篩選")
-    return "沒有符合的系列。" + "，".join(hints) + "。"
+        hints.insert(1, "or broaden the specs filters")
+    return "No matching series. " + ", ".join(hints) + "."

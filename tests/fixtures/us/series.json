@@ -1,0 +1,129 @@
+{
+  "specList": [
+    {
+      "specCode": "00000042688",
+      "specCodeDisp": "C10",
+      "specName": "Shape",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000042718",
+      "specCodeDisp": "C12",
+      "specName": "Left End Shape",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000042685",
+      "specCodeDisp": "C13",
+      "specName": "Right End Shape",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000042705",
+      "specCodeDisp": "C15",
+      "specName": "Shaft End Perpendicularity",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000028938",
+      "specCodeDisp": "C3",
+      "specName": "Material",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000028938.a",
+      "specName": "Material[SteelMore detail]",
+      "specType": "2"
+    },
+    {
+      "specCode": "00000028938.b",
+      "specName": "Material[Stainless SteelMore detail]",
+      "specType": "2"
+    },
+    {
+      "specCode": "00000028939",
+      "specCodeDisp": "C4",
+      "specName": "Heat Treated",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000028940",
+      "specCodeDisp": "C5",
+      "specName": "Surface Finish",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000028941",
+      "specCodeDisp": "C6",
+      "specName": "Shaft Diameter D",
+      "specUnit": "mm",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000028943",
+      "specCodeDisp": "C8",
+      "specName": "Length L",
+      "specUnit": "mm",
+      "specType": "2"
+    },
+    {
+      "specCode": "00000028942",
+      "specCodeDisp": "C7",
+      "specName": "Shaft Fits Tolerance",
+      "specType": "1"
+    },
+    {
+      "specCode": "00000119367",
+      "specCodeDisp": "C14",
+      "specName": "Tightening Tool Type",
+      "specType": "1"
+    },
+    {
+      "specCode": "jp000000022",
+      "specCodeDisp": "D2",
+      "specName": "Hardness",
+      "specType": "2"
+    },
+    {
+      "specCode": "jp000372446",
+      "specCodeDisp": "E1",
+      "specName": "Material Certificate",
+      "specType": "3"
+    },
+    {
+      "specCode": "jp000394798",
+      "specCodeDisp": "E2",
+      "specName": "Material Certificate: Material",
+      "specType": "3"
+    },
+    {
+      "specCode": "jp000394799",
+      "specCodeDisp": "E3",
+      "specName": "Material Certificate: Surface treatment",
+      "specType": "3"
+    }
+  ],
+  "seriesList": [
+    {
+      "categoryCode": "M0101000000",
+      "categoryName": "Linear Shafts",
+      "seriesCode": "110302634310",
+      "seriesName": "Linear Shaft - Straight, Precision",
+      "brandCode": "MSM1",
+      "brandName": "MISUMI",
+      "minStandardDaysToShip": 0,
+      "maxStandardDaysToShip": 99,
+      "cadTypeList": [
+        {
+          "cadType": "1",
+          "cadTypeDisp": "2D"
+        },
+        {
+          "cadType": "2",
+          "cadTypeDisp": "3D"
+        }
+      ]
+    }
+  ],
+  "currencyCode": "USD"
+}

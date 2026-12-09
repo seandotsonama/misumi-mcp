@@ -58,8 +58,8 @@ async def test_price_request_goes_to_the_price_endpoint_with_client_headers_and_
     sent = price_requests(upstream)
     assert len(sent) == 1, "the price endpoint was not called exactly once"
     assert sent[0].query == {}, "the price request carried query parameters"
-    assert sent[0].headers.get("x-client-program") == "TW_EC"
-    assert sent[0].headers.get("x-language-code") == "CHI"
+    assert sent[0].headers.get("x-client-program") == "US_EC"
+    assert sent[0].headers.get("x-language-code") == "ENG"
     assert "application/json" in sent[0].headers.get("content-type", "")
 
 

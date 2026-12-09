@@ -1,7 +1,7 @@
 """已註冊的工具中沒有任何工具或參數能記錄條款同意：以各種參數呼叫所有工具後，條款紀錄不變。
 
 工具清單取自這個測試中實際註冊的 FastMCP 實例（登入、搜尋、系列、價格、CAD）。參數名稱不含條款或同意相關的字眼，
-而且以各種參數呼叫之後，terms.json 的內容與 TermsStore 的讀取結果都與呼叫前相同。
+而且以各種參數呼叫之後，terms-us.json 的內容與 TermsStore 的讀取結果都與呼叫前相同。
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ async def test_no_registered_tool_or_parameter_records_a_consent(built, data_dir
     await rig.stack.terms.accept(
         CHECK_A["userCode"], {TermId.MISUMI_CAD, TermId.CADENAS}, ACCEPTED_AT
     )
-    terms_file = rig.settings.data_dir / "terms.json"
+    terms_file = rig.settings.data_dir / "terms-us.json"
     before_accepted = await rig.stack.terms.accepted(CHECK_A["userCode"])
     before_bytes = terms_file.read_bytes()
 

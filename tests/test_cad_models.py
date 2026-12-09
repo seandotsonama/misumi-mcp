@@ -188,7 +188,7 @@ def test_manual_result_points_to_the_misumi_product_page_for_the_part():
     result = manual_result(ref, verdict)
 
     assert result.misumi_url == (
-        "https://tw.misumi-ec.com/vona2/detail/110302634310/?ProductCode=SFJ6-100&HissuCode=SFJ6-100"
+        "https://us.misumi-ec.com/vona2/detail/110302634310/?ProductCode=SFJ6-100&HissuCode=SFJ6-100"
     )
     assert result.reason is ManualReason.VENDOR_AUTH_REQUIRED
     assert result.message == "vendor login needed"

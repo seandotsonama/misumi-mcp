@@ -1,4 +1,4 @@
-"""TokenStore：session.json 的唯一存取點，涵蓋鎖內讀寫、寫入失敗時保留原檔，以及跨行程的可見性。"""
+"""TokenStore：session-us.json 的唯一存取點，涵蓋鎖內讀寫、寫入失敗時保留原檔，以及跨行程的可見性。"""
 
 from __future__ import annotations
 
