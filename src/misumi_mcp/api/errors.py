@@ -24,7 +24,7 @@ class BlockKind(str, Enum):
 
 
 class Blocked(MisumiMcpError):
-    """主機以 bot 保護的 403 HTML 頁封鎖了請求；冷卻期內對該主機的請求都不送出。"""
+    """An edge rejection; no requests go to this host during its cooldown."""
 
     def __init__(self, host: str, kind: BlockKind | str, until: datetime):
         self.host = host

@@ -121,7 +121,13 @@ def error_response(exc: BaseException) -> dict:
 def _cad_error_response(exc: BaseException) -> dict | None:
     """CAD 流程的例外；不是 CAD 的例外回 None。"""
     if isinstance(exc, CadStepFailed):
-        return {**error_response(exc.cause), "misumi_url": exc.misumi_url}
+        response = {**error_response(exc.cause), "misumi_url": exc.misumi_url}
+        if isinstance(exc.cause, Blocked):
+            response["error"] += (
+                " Automatic CAD download was rejected by the site. Open misumi_url "
+                "in your signed-in browser to download the CAD manually."
+            )
+        return response
     if isinstance(exc, TermsMissing):
         titles = ", ".join(TERMS_CATALOG[t].title for t in sorted(exc.missing))
         return {

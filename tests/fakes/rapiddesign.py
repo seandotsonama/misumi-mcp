@@ -31,8 +31,8 @@ from fakes.price import LIST_FIXTURE, PRICE_PATH, ok
 from fakes.upstream import FakeUpstream, RecordedRequest, Reply, read_fixture
 
 USER_CODE = CHECK_A["userCode"]
-DOWNLOAD_PATH = "/vona2/pc/system/api/cadDownload"
-INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry"
+DOWNLOAD_PATH = "/vona2/pc/system/api/cadDownload/"
+INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry/"
 CAD_LOG_PATH = "/api/v1/cadLog/add"
 ZIP_PLACEHOLDER = "__ZIP_URL__"
 JOB_SECONDS = 1000.0

@@ -48,57 +48,56 @@ included. Native units remain as returned; no unit conversion was introduced.
 
 Static US frontend evidence shows the same `auth/login` body (`loginId`, `password`),
 `auth/check`, `auth/logout`, and form-encoded refresh endpoint as the inherited client.
-US sign-in, stored-session validation, recorded CAD consent and customer pricing
-have since been verified with the user's US account. Token renewal remains unverified.
+US sign-in, stored-session validation, token renewal, recorded CAD consent and
+customer pricing have been verified with the user's US account.
 
-The frontend calls `/vona2/pc/system/api/cadDownload` and `cadSupplyInquiry`
-**without a trailing slash**, with the existing `brandCode`, `productCode`,
-`formatType`, `userId` and subsequent `request_code` shapes. The fork now uses those
-US paths and US Origin/Referer headers. The frontend accepts a ready `outPutPath`
-or a `receptionCode` for polling. The authenticated CAD attempt failed as detailed
-below; successful generation/download remains unverified. No download allowlist
-hosts were added as part of the migration. A body containing `userId` does not prove
-that the US service needs no browser session or other request context. The inherited
-client sends no cookies or Authorization header to this same-origin endpoint.
+### Successful browser request and remaining MCP failure
 
-### CAD failure investigation
+A signed-in Chrome download of SFJ6-100 as STEP(AP214) succeeded. The saved
+`SFJ6-100_STEP.zip` was 2,455 bytes, containing `SFJ6-100.stp` (10,510 bytes).
+STEP opening/closing markers and the part number were verified without executing
+or rendering the file. Chrome displayed **Download complete**.
 
-- The normal Chrome product page for SFJ6-100 eventually loaded its CAD format
-  selector, including STEP(AP214). Chrome was signed out and displayed an email
-  field and reCAPTCHA notice for the guest download flow. No guest submission was
-  made; this does not establish whether a signed-in browser download works.
-- An ordinary POST to `/vona2/pc/system/api/cadFormatList` returned HTTP 308 to
-  `/vona2/pc/system/api/cadFormatList/`. An explicit request to that same-host
-  canonical path returned HTTP 200 from `Vercel` with a format list confirming
-  `STEP_AP214` and `SW`. Automatic redirect following remained disabled.
-- A signed-in MCP STEP request to `cadDownload` returned HTTP 200, JSON
-  `status=not_processed`, embedded `http_status=200`, and a `reference` field.
-  There was no `receptionCode` or `outPutPath`. The reference value was not logged.
-- A diagnostic request to `cadDownload/` produced the same response, with
-  `Server: AkamaiGHost`. Changing the trailing slash did not solve the failure;
-  no production routing change was made on that basis.
-- This points to rejection at the site's edge or behind it before a CAD job/file
-  is returned. The response does not reveal the exact rule or establish whether
-  missing browser context, service policy, or another upstream condition caused it.
-  No file download was attempted, so this failure is not from the hardened
-  download-host allowlist. The format code is confirmed by the live format list.
+DevTools then captured another successful download:
 
-After the user signed in to the US website, the same Chrome product page successfully
-generated and downloaded STEP(AP214). The download was `SFJ6-100_STEP.zip` (2,455
-bytes), containing `SFJ6-100.stp` (10,510 bytes). The STEP opening/closing markers and
-matching part number were verified without executing or rendering the file. Chrome
-also displayed Download complete. This confirms that this account, part and format
-can download through the normal signed-in website.
+- POST `cadDownload` returned **308** to the same-host `cadDownload/` URL.
+- POST `cadDownload/` returned **200**, `Server: Vercel`, JSON keys `status`,
+  `receptionCode`, `outPutPath`, and `status="1"`.
+- The file host was `rd-jp-caddata.misumi-ec.com`, already allowed by the hardened
+  downloader. No host additions are needed for this sample.
+- JSON fields were `brandCode="MSM1"`, `productCode="SFJ6-100"`,
+  `formatType="STEP_AP214"`, and `userId` (account value omitted).
+- Request headers included `Accept: application/json, text/plain, */*`,
+  `Content-Type: application/json`, and US Origin/Referer. There was no
+  Authorization header or apparent login-session cookie in the captured request.
+  This observation does not establish all requirements of the site's edge.
 
-At the same time, the MCP reported `logged_in=true` with no missing CAD terms, but
-its STEP request still returned `not_processed`. Browser and MCP sessions are
-separate. This narrows the remaining issue to the MCP request path/context; it does
-not establish which missing header, session requirement or edge policy is responsible.
-Successful browser download is not validation of automatic MCP CAD downloads.
+The public frontend's inquiry uses `cadSupplyInquiry` with `request_code`.
+The client now uses explicit trailing-slash CAD paths, consistent with the site's
+canonical routing, and the observed Accept header. Arbitrary redirects remain
+blocked. The browser's successful response already matches the existing parser.
+The previous claim that slashless paths were sufficient was incomplete: Chrome
+follows a redirect that the hardened MCP intentionally does not follow.
 
-Keep the existing network and credential boundaries; do not treat
-`not_processed` as success or work around a challenge. No challenge-solving,
-cookie transfer, proxy change, or direct backend substitution was attempted.
+An authenticated MCP request to the same canonical CAD URL, with the observed
+Accept header and existing four-field JSON body, still returned HTTP 200 from
+`AkamaiGHost` with `status="not_processed"`, `http_status=200`, and `reference`.
+There was no CAD job or file. The exact rejection rule is unknown. This is before
+file download, so the download allowlist is not the cause. Changing the URL and
+Accept header does **not** fix automatic generation.
+
+The HTTP client now recognizes this specific server/JSON envelope as an edge
+rejection and applies the existing shared host cooldown. Other vendor JSON results
+remain ordinary responses. CAD tool errors include the US product link and manual
+signed-in browser download guidance. No repeated generation or polling is attempted
+on rejection; reference values and browser credentials are not included in fixtures
+or repository documentation.
+
+Automatic MCP CAD download remains unresolved. Browser success is not MCP success.
+No challenge solving, cookie export, proxy change, browser-fingerprint emulation,
+direct backend substitution, or relaxation of network controls was introduced.
+Further automatic integration needs a supported request mechanism accepted by
+MISUMI's US edge; a working browser session alone does not establish that mechanism.
 
 The public frontend also has different CADENAS proxy/orchestration code. We have
 not established US compatibility for executing the inherited CADENAS rule workflow.

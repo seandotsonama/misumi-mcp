@@ -1,7 +1,8 @@
 """MISUMI RapidDesign（`cadSiteType` 7）的 HTTP 端點。
 
-事實來源是 `docs/misumi-us-site-facts.md`。伺服器只看 body 的 `userId`，所以請求不帶
-Authorization、cookie 或 sessionId。
+See `docs/misumi-us-site-facts.md` for the observed US browser contract. The
+request carries the validated session's userId, without exporting browser cookies
+or adding an Authorization header. This does not guarantee acceptance by the edge.
 """
 
 from __future__ import annotations

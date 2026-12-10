@@ -541,10 +541,20 @@ async def test_an_error_status_from_the_cad_download_request_carries_host_status
 
 @pytest.mark.case("T-150")
 @pytest.mark.asyncio
+@pytest.mark.parametrize("edge_json", [False, True])
 async def test_a_block_on_the_provider_request_carries_host_blocked_until_and_the_product_page_url(
-    built, data_dir, upstream, site, clock
+    built, data_dir, upstream, site, clock, edge_json
 ):
-    site.route("GET", "/cad/blocked", BLOCKED_HTML)
+    reply = (
+        Reply(
+            status=200,
+            body=b'{"status":"not_processed","http_status":200,"reference":"synthetic"}',
+            headers={"Server": "AkamaiGHost", "Content-Type": "application/json"},
+        )
+        if edge_json
+        else BLOCKED_HTML
+    )
+    site.route("GET", "/cad/blocked", reply)
     provider = rapiddesign_provider()
     rig = build_rig(built, data_dir, upstream, site, clock, {7: provider})
     provider.http = rig.stack.http
@@ -558,6 +568,8 @@ async def test_a_block_on_the_provider_request_carries_host_blocked_until_and_th
     assert result["host"]
     assert isinstance(result["blocked_until"], str)
     assert_product_page_url(result)
+    assert "signed-in browser" in result["error"]
+    assert "main_file" not in result
 
 
 @pytest.mark.case("T-150")

@@ -277,10 +277,12 @@ def cad_log_body(entry: CadLogEntry) -> dict[str, object]:
     }
 
 
-# -- RapidDesign 的同源 API（`Host.SITE`）：不送 Authorization，伺服器只看 body 的 userId -----------
+# -- RapidDesign same-origin API: userId comes from the validated US session. --
 
-RAPIDDESIGN_CAD_PATH = "/vona2/pc/system/api/cadDownload"
-RAPIDDESIGN_INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry"
+# The US frontend's slashless URL redirects with 308. Use the canonical paths
+# directly; the HTTP client deliberately never follows arbitrary redirects.
+RAPIDDESIGN_CAD_PATH = "/vona2/pc/system/api/cadDownload/"
+RAPIDDESIGN_INQUIRY_PATH = "/vona2/pc/system/api/cadSupplyInquiry/"
 
 # 網站自己的來源網址；固定的正式網址，不隨 `host_overrides` 改變（覆寫只作用在請求的網址）。
 SITE_ORIGIN = "https://us.misumi-ec.com"
@@ -289,6 +291,7 @@ SITE_ORIGIN = "https://us.misumi-ec.com"
 def rapiddesign_headers(series_code: str) -> dict[str, str]:
     """和網站一致的 header；`Referer` 是該系列的商品頁。"""
     return {
+        "Accept": "application/json, text/plain, */*",
         "Content-Type": "application/json",
         "Origin": SITE_ORIGIN,
         "Referer": f"{SITE_ORIGIN}/vona2/detail/{quote(series_code, safe='')}/",

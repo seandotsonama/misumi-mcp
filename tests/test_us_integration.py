@@ -171,5 +171,5 @@ async def test_all_nine_tool_descriptions_are_english_and_links_are_us(tmp_path)
         "https://us.misumi-ec.com/"
     )
     assert TERMS_CATALOG[TermId.MISUMI_CAD].url == "https://us.misumi-ec.com/service/info/terms/"
-    assert ep.RAPIDDESIGN_CAD_PATH == "/vona2/pc/system/api/cadDownload"
+    assert ep.RAPIDDESIGN_CAD_PATH == "/vona2/pc/system/api/cadDownload/"
     assert ep.rapiddesign_headers(SERIES)["Origin"] == "https://us.misumi-ec.com"

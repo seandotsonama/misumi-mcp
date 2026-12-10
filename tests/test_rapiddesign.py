@@ -178,6 +178,7 @@ async def test_request_cad_posts_the_download_body_with_the_site_origin_and_refe
 
     (record,) = r.routes.download_requests()
     assert record.method == "POST"
+    assert record.headers["accept"] == "application/json, text/plain, */*"
     assert json.loads(record.body) == {
         "brandCode": "MSM1",
         "productCode": SFJ6_PART,

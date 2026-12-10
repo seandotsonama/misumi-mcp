@@ -49,9 +49,12 @@ terms again. Do not copy Taiwan tokens or consent into the US files.
 
 Anonymous US categories, part lookup, configuration, CAD metadata and USD pricing
 were verified on December 9, 2026. US sign-in, stored-session validation, CAD consent
-and customer pricing were subsequently verified. Token renewal remains unverified.
-The sample STEP download returned `not_processed` from the US site's Akamai edge
-without a job ticket or file URL; successful CAD downloads remain unverified.
+and customer pricing were subsequently verified, including token renewal.
+Signed-in Chrome successfully downloaded the sample STEP file. Automatic MCP
+downloads still receive `not_processed` from the US site's Akamai edge before a
+job ticket or file URL is returned. The client uses the canonical trailing-slash
+CAD endpoints, recognizes this rejection, applies a host cooldown, and returns
+the product link for manual browser download. Automatic CAD remains unresolved.
 See [US observations](docs/misumi-us-site-facts.md) for the investigation and limits.
 
 ## Tools
