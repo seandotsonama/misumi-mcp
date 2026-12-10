@@ -1,4 +1,4 @@
-"""`session.json` 的唯一存取點。"""
+"""`session-us.json` 的唯一存取點。"""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ _log = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class StoredSession:
-    """`session.json` 的內容。"""
+    """`session-us.json` 的內容。"""
 
     session_id: SessionToken
     refresh_token_hash: str
@@ -36,12 +36,12 @@ class SessionTxn(Protocol):
         ...
 
     async def delete(self) -> None:
-        """即時刪除 `session.json`；`current` 變為 None。"""
+        """即時刪除 `session-us.json`；`current` 變為 None。"""
         ...
 
 
 class TokenStore:
-    """包一個 `SharedState`（`session.json` 與 `locks/session.lock`）。
+    """包一個 `SharedState`（`session-us.json` 與 `locks/session-us.lock`）。
 
     `state` 由 `main` 建立並在結束時關閉。
     """
@@ -98,10 +98,10 @@ def _parse(data: dict[str, Any] | None) -> StoredSession | None:
         user_code = data["user_code"]
         expires_at = datetime.fromisoformat(str(data["expires_at"]).replace("Z", "+00:00"))
     except (KeyError, ValueError):
-        _log.warning("session.json is missing required fields; treating it as logged out")
+        _log.warning("session-us.json is missing required fields; treating it as logged out")
         return None
     if not all(isinstance(v, str) and v for v in (session_id, refresh_hash, user_code)):
-        _log.warning("session.json has invalid fields; treating it as logged out")
+        _log.warning("session-us.json has invalid fields; treating it as logged out")
         return None
     if expires_at.tzinfo is None:
         expires_at = expires_at.replace(tzinfo=timezone.utc)

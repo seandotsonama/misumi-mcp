@@ -47,7 +47,7 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
 )
-ACCEPT_LANGUAGE = "zh-TW"
+ACCEPT_LANGUAGE = "en-US"
 
 _CLOUDFLARE_MARKERS = (
     "cdn-cgi/challenge-platform",
@@ -130,7 +130,8 @@ class HttpClient:
         """送出一個請求。逾時與連線失敗 raise UpstreamError，不重試。
 
         HTML 的 403 是 bot 保護的封鎖頁（raise Blocked 並讓主機進入冷卻）；其他 403 是
-        UpstreamError，不冷卻。其他狀態碼照實回傳，由呼叫端依端點判斷意義。
+        UpstreamError，不冷卻。US Akamai 的 HTTP 200 JSON rejection 也會觸發冷卻。
+        其他狀態碼照實回傳，由呼叫端依端點判斷意義。
         """
         host = _host_of(req.url)
         path = urlsplit(req.url).path
@@ -168,6 +169,8 @@ class HttpClient:
             response.status,
             (time.perf_counter() - started) * 1000,
         )
+        if _is_akamai_rejection(response):
+            raise await self._record_block(host, BlockKind.AKAMAI)
         if response.status == 403:
             forbidden = await self._forbidden(host, response.headers, body)
             if isinstance(forbidden, Blocked):
@@ -459,6 +462,34 @@ def _block_kind(headers: Mapping[str, str], body: bytes) -> BlockKind | None:
     ):
         return BlockKind.CLOUDFLARE
     return BlockKind.AKAMAI
+
+
+def _is_akamai_rejection(response: HttpResponse) -> bool:
+    """Recognize the observed US edge rejection, despite its HTTP 200 status.
+
+    Require both the edge server and its JSON envelope. An ordinary vendor
+    `not_processed` result must not put the host into cooldown. Never log the
+    reference value or the raw response.
+    """
+    if (
+        response.status != 200
+        or response.headers.get("Server", "").lower() != "akamaighost"
+        or response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        != "application/json"
+        or len(response.body) > _ERROR_BODY_PEEK_BYTES
+    ):
+        return False
+    try:
+        body = response.json()
+    except (ValueError, UnicodeError):
+        return False
+    return (
+        isinstance(body, dict)
+        and body.get("status") == "not_processed"
+        and body.get("http_status") == 200
+        and isinstance(body.get("reference"), str)
+        and bool(body["reference"])
+    )
 
 
 def _remove_quietly(path: Path) -> None:

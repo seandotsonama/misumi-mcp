@@ -183,7 +183,7 @@ class Web2CadProvider:
         vendor_url = vendor_url_from(info)
         if not info.has_dynamic_3d:
             return ManualVerdict(
-                ManualReason.NO_CAD, "這個型號沒有 3D CAD 檔可以下載。", vendor_url
+                ManualReason.NO_CAD, "No 3D CAD download is available for this part.", vendor_url
             )
         host = vendor_host(info)
         firm = self._firms.get(info.firm) if info.firm else None
@@ -198,18 +198,18 @@ class Web2CadProvider:
         ):
             return ManualVerdict(
                 ManualReason.CLOUDFLARE_PORTAL,
-                "這個製造商的 CAD 入口有 bot 挑戰，無法自動下載。請真人從 vendor_url 或商品頁下載。",
+                "The vendor CAD portal requires a browser challenge. Ask the user to download from vendor_url or the US product page.",
                 vendor_url,
             )
         if host in _AUTH_REQUIRED_HOSTS:
             return ManualVerdict(
                 ManualReason.VENDOR_AUTH_REQUIRED,
-                "這個製造商的下載中心要求製造商帳號（email 驗證）。請真人從 vendor_url 或商品頁下載。",
+                "The vendor requires its own account and email verification. Ask the user to download from vendor_url or the US product page.",
                 vendor_url,
             )
         return ManualVerdict(
             ManualReason.UNSUPPORTED_VENDOR,
-            "這個製造商的 CAD 服務尚未支援自動下載。請真人從 vendor_url 或商品頁下載。",
+            "This vendor is not supported automatically. Ask the user to download from vendor_url or the US product page.",
             vendor_url,
         )
 

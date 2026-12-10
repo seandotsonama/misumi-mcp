@@ -39,8 +39,8 @@ SW = CadFormat.SOLIDWORKS
 STEP = CadFormat.STEP_AP214
 SFJ6_PART = "SFJ6-100"
 SFJ6_SERIES = "110302634310"
-ORIGIN = "https://tw.misumi-ec.com"
-DETAIL_REFERER = f"https://tw.misumi-ec.com/vona2/detail/{SFJ6_SERIES}/"
+ORIGIN = "https://us.misumi-ec.com"
+DETAIL_REFERER = f"https://us.misumi-ec.com/vona2/detail/{SFJ6_SERIES}/"
 OLD_CONTENT = b"previous copy\n" * 64
 
 
@@ -178,6 +178,7 @@ async def test_request_cad_posts_the_download_body_with_the_site_origin_and_refe
 
     (record,) = r.routes.download_requests()
     assert record.method == "POST"
+    assert record.headers["accept"] == "application/json, text/plain, */*"
     assert json.loads(record.body) == {
         "brandCode": "MSM1",
         "productCode": SFJ6_PART,
@@ -192,14 +193,18 @@ async def test_request_cad_posts_the_download_body_with_the_site_origin_and_refe
 
 @pytest.mark.case("T-98")
 @pytest.mark.asyncio
+@pytest.mark.parametrize("has_ticket", [True, False])
 async def test_request_cad_keeps_the_output_path_when_the_ticket_already_has_one(
-    built, data_dir, upstream, site, zip_host, clock, tmp_path
+    built, data_dir, upstream, site, zip_host, clock, tmp_path, has_ticket
 ):
     r = build_rapiddesign(built, data_dir, upstream, site, zip_host, clock)
     url = publish_zip(
         zip_host, tmp_path, "SW", "SFJ6-100_SOLIDWORKS.zip", [Entry(f"{SFJ6_PART}.SLDPRT")]
     )
-    r.routes.answer_download(rd_json(CACHE_HIT, url))
+    body = rd_json(CACHE_HIT, url)
+    if not has_ticket:
+        body.pop("receptionCode")
+    r.routes.answer_download(body)
 
     ticket = await r.client.request_cad(
         brand_code="MSM1",
@@ -210,7 +215,7 @@ async def test_request_cad_keeps_the_output_path_when_the_ticket_already_has_one
     )
 
     assert ticket.output_path == url
-    assert ticket.reception_code == rd_json(CACHE_HIT, url)["receptionCode"]
+    assert ticket.reception_code == (rd_json(CACHE_HIT, url)["receptionCode"] if has_ticket else "")
 
 
 @pytest.mark.case("T-98")

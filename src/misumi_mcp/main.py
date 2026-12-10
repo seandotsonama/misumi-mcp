@@ -61,8 +61,8 @@ def build_app(settings: Settings) -> FastMCP:
         )
 
     throttle_state = shared_state(settings.throttle_state_path, "throttle.lock")
-    session_state = shared_state(settings.session_path, "session.lock")
-    terms_state = shared_state(settings.terms_path, "terms.lock")
+    session_state = shared_state(settings.session_path, "session-us.lock")
+    terms_state = shared_state(settings.terms_path, "terms-us.lock")
     throttle = Throttle(
         throttle_state,
         settings.min_request_interval_seconds,

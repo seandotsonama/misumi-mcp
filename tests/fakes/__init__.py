@@ -154,24 +154,24 @@ class Built:
 
 
 def make_session_state(built: Built, settings: Settings) -> SharedState:
-    """session.json 與它的跨行程鎖。"""
+    """session-us.json 與它的跨行程鎖。"""
     return built.adopt(
         make_state(
             settings.data_dir,
-            "session.json",
-            "session.lock",
+            "session-us.json",
+            "session-us.lock",
             settings.state_lock_timeout_seconds,
         )
     )
 
 
 def make_terms_state(built: Built, settings: Settings) -> SharedState:
-    """terms.json 與它的跨行程鎖。"""
+    """terms-us.json 與它的跨行程鎖。"""
     return built.adopt(
         make_state(
             settings.data_dir,
-            "terms.json",
-            "terms.lock",
+            "terms-us.json",
+            "terms-us.lock",
             settings.state_lock_timeout_seconds,
         )
     )

@@ -20,7 +20,7 @@ SERIES_PATH = "/api/v1/series/search"
 CATEGORY_PATH = "/api/v1/category/search"
 PART_NUMBER_PATH = "/api/v1/partNumber/search"
 
-APPLICATION_ID = "ea307357-5e68-4e20-bd01-8a3139ce03f0"
+APPLICATION_ID = "72c49146-6b86-4155-a63c-499b00972294"
 
 Predicate = Callable[[RecordedRequest], bool]
 

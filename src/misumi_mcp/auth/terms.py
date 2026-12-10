@@ -1,4 +1,4 @@
-"""CAD 條款同意紀錄：`terms.json` 的唯一擁有者。
+"""CAD 條款同意紀錄：`terms-us.json` 的唯一擁有者。
 
 同意綁定同意時的 `user_code`：同意是真人的行為，不是 session 的屬性。登出不清除；別的
 帳號登入時，`accepted` 回空集合。
@@ -19,7 +19,7 @@ _log = logging.getLogger(__name__)
 
 
 class TermId(str, Enum):
-    """需要真人同意的 CAD 條款；值是 `terms.json` 中的鍵。"""
+    """需要真人同意的 CAD 條款；值是 `terms-us.json` 中的鍵。"""
 
     MISUMI_CAD = "misumi_cad"
     CADENAS = "cadenas"
@@ -38,19 +38,18 @@ class TermInfo:
 TERMS_CATALOG: Mapping[TermId, TermInfo] = MappingProxyType(
     {
         TermId.MISUMI_CAD: TermInfo(
-            title="MISUMI CAD資料・簡易圖面資料使用規範",
-            description="從 MISUMI 下載的 CAD 資料只供登入的公司使用者自己設計使用，不得轉發或散布。",
-            # 這份規範的單獨網址尚未確認，先連到 MISUMI 的使用條款總頁。
-            url="https://tw.misumi-ec.com/contents/terms/",
+            title="MISUMI USA website and CAD terms",
+            description="Review MISUMI USA's terms before using downloaded CAD data.",
+            url="https://us.misumi-ec.com/service/info/terms/",
         ),
         TermId.CADENAS: TermInfo(
-            title="CADENAS 3D CAD 模型使用條款（含 CC BY-ND 4.0 聲明）",
-            description="MISUMI 部分型號的 3D 模型由 CADENAS PARTcommunity 產生，適用其使用條款。",
+            title="CADENAS 3D CAD model terms of use",
+            description="Review these terms when using models supplied by CADENAS PARTcommunity.",
             url="https://www.cadenas.de/terms-of-use-3d-cad-models",
         ),
         TermId.SMC_EULA: TermInfo(
-            title="SMC 使用者授權條款",
-            description="SMC 型號的 3D 模型由 SMC 的 webassistant 產生，適用其使用者授權條款。",
+            title="SMC end-user license agreement",
+            description="Review the license shown by SMC's CAD service before downloading its models.",
             url="https://webassistants.partcommunity.com/23d-libs/smc_jp_assistant/index.html",
         ),
     }
@@ -58,7 +57,7 @@ TERMS_CATALOG: Mapping[TermId, TermInfo] = MappingProxyType(
 
 
 class TermsStore:
-    """包一個 `SharedState`（`terms.json` 與 `locks/terms.lock`）。
+    """包一個 `SharedState`（`terms-us.json` 與 `locks/terms-us.lock`）。
 
     `state` 由 `main` 建立並在結束時關閉。檔案格式：
     `{"<user_code>": {"<term_id>": ISO-8601 UTC, ...}}`。
@@ -101,7 +100,7 @@ def _entries(data: dict | None, user_code: str) -> dict[TermId, datetime]:
             term = TermId(key)
             moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
         except ValueError:
-            _log.warning("terms.json has an unreadable entry; ignoring it")
+            _log.warning("terms-us.json has an unreadable entry; ignoring it")
             continue
         result[term] = moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
     return result

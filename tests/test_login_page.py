@@ -40,8 +40,8 @@ from misumi_mcp.auth.terms import TERMS_CATALOG
 WAIT = 10  # 單一呼叫的牆鐘上限（秒）；只用來避免測試卡住，不是被測的行為。
 # 設定要求 state_lock_timeout 大於 2 × (HTTP 總逾時 + 請求間隔)；HTTP 總逾時縮小後，鎖的逾時仍能很短。
 SHORT_LOCK_OVERRIDES = {"state_lock_timeout_seconds": 4.5, "http_total_timeout_seconds": 2.0}
-SESSION_LOCK = ("session.lock", "session.json")
-TERMS_LOCK = ("terms.lock", "terms.json")
+SESSION_LOCK = ("session-us.lock", "session-us.json")
+TERMS_LOCK = ("terms-us.lock", "terms-us.json")
 SECURITY_HEADERS = {
     "Cache-Control": "no-store",
     "X-Frame-Options": "DENY",
@@ -346,7 +346,7 @@ async def test_a_logged_in_page_shows_expiry_and_no_password_form_until_relogin_
         logged_in = await _open(session, page_url, port)
         assert logged_in.state == "logged-in"
         assert not logged_in.has_password_field, "a logged-in page offered the password form"
-        assert "已登入" in logged_in.dom.text and "到期" in logged_in.dom.text
+        assert "Signed in" in logged_in.dom.text and "expires" in logged_in.dom.text
         relogin = await _follow_relogin(session, logged_in)
         assert relogin.state == "relogin"
         assert relogin.has_password_field, "the relogin control did not reveal the password form"
@@ -398,7 +398,7 @@ async def test_a_logged_out_page_shows_the_login_form_and_the_not_logged_in_stat
 
     assert page.state == "logged-out"
     assert page.has_password_field
-    assert "尚未登入" in page.dom.text
+    assert "Not signed in" in page.dom.text
 
 
 @pytest.mark.case("T-184")
@@ -420,7 +420,7 @@ async def test_a_correct_password_shows_logged_in_with_expiry_and_no_password_fi
     assert result.state == "login-ok"
     assert result.outcome() == "ok"
     assert not result.has_password_field
-    assert "已登入" in result.dom.text and "到期" in result.dom.text
+    assert "Signed in" in result.dom.text and "expires" in result.dom.text
 
 
 @pytest.mark.case("T-184")
@@ -442,7 +442,7 @@ async def test_a_wrong_password_is_invalid_credentials_keeps_the_account_and_bla
     assert upstream.count(LOGIN_PATH) == logins_before + 1
     assert result.state == "login-failed"
     assert result.outcome() == "invalid_credentials"
-    assert "帳號或密碼不正確" in result.text_of("login-result")
+    assert "login ID or password was not accepted" in result.text_of("login-result")
     assert result.input_value("login_id") == ACCOUNT_A_ID, "the account was not kept"
     assert (result.input_value("password") or "") == "", "the password field was not blank"
     assert result.has_password_field
@@ -474,8 +474,8 @@ async def test_a_misumi_error_is_failed_with_the_reason_and_differs_from_a_wrong
 
     assert result.state == "login-failed"
     assert result.outcome() == "failed"
-    assert "登入沒有完成" in result.text_of("login-result")
-    assert "帳號或密碼不正確" not in result.text_of("login-result")
+    assert "Sign-in did not complete" in result.text_of("login-result")
+    assert "login ID or password was not accepted" not in result.text_of("login-result")
 
 
 @pytest.mark.case("T-184")
@@ -495,7 +495,7 @@ async def test_a_connection_failure_to_misumi_is_failed_too(
 
     assert result.state == "login-failed"
     assert result.outcome() == "failed"
-    assert "帳號或密碼不正確" not in result.text_of("login-result")
+    assert "login ID or password was not accepted" not in result.text_of("login-result")
 
 
 @pytest.mark.case("T-184")
@@ -516,8 +516,8 @@ async def test_a_failed_login_while_logged_in_keeps_the_saved_login_and_its_stat
         )
 
     assert result.state == "login-failed"
-    assert "已登入" in result.dom.text and "到期" in result.dom.text
-    assert "尚未登入" not in result.dom.text
+    assert "Signed in" in result.dom.text and "expires" in result.dom.text
+    assert "Not signed in" not in result.dom.text
     saved_after = await _bounded(stack.store.snapshot())
     assert saved_after is not None and saved_before is not None
     assert saved_after.session_id == saved_before.session_id, "the saved login changed"
@@ -538,7 +538,7 @@ async def test_a_failed_login_while_logged_out_says_not_logged_in(
             session, form, login_id=ACCOUNT_A_ID, password=WRONG_PASSWORD, tick_terms=False
         )
 
-    assert "尚未登入" in result.dom.text
+    assert "Not signed in" in result.dom.text
 
 
 @pytest.mark.case("T-184")
@@ -569,7 +569,7 @@ async def test_missing_account_or_password_is_rejected_input_and_never_reaches_m
     assert result.headers.get("Content-Type", "").startswith("text/html")
     assert result.state == "login-failed"
     assert result.outcome() == "rejected_input"
-    assert "請輸入帳號與密碼" in result.text_of("login-result")
+    assert "Enter your MISUMI US login ID and password" in result.text_of("login-result")
     assert result.has_password_field
     assert upstream.count(LOGIN_PATH) == logins_before, "a rejected submission reached MISUMI"
 
@@ -596,7 +596,7 @@ async def test_an_account_or_password_over_128_characters_is_rejected_as_too_lon
     for result in (long_account, long_password):
         assert result.status == 400
         assert result.outcome() == "rejected_input"
-        assert "太長" in result.text_of("login-result")
+        assert "too long" in result.text_of("login-result")
     assert upstream.count(LOGIN_PATH) == logins_before, "an over-long submission reached MISUMI"
 
 
@@ -614,7 +614,7 @@ async def test_an_unreadable_login_state_says_so_and_offers_the_form(
             page = await _open(session, page_url, port)
 
     assert page.state == "logged-out"
-    assert "目前無法讀取登入狀態" in page.dom.text
+    assert "Unable to read the sign-in status" in page.dom.text
     assert page.has_password_field
 
 
@@ -649,7 +649,7 @@ async def test_every_page_with_a_form_has_the_password_notice_and_the_warning_on
     for page in (logged_out, failed):
         assert page.has("password-notice"), f"no password notice on the {page.state!r} page"
         notice = page.text_of("password-notice")
-        assert "MISUMI" in notice and "一次" in notice, (
+        assert "MISUMI" in notice and "once" in notice, (
             "the notice does not say the password goes to MISUMI once"
         )
         assert "token" in notice, "the notice does not say that only the MISUMI token is kept"
@@ -682,7 +682,7 @@ async def test_a_successful_login_says_it_can_be_closed_and_carries_an_auto_clos
         )
 
     assert result.state == "login-ok"
-    assert "可以關閉此頁" in result.dom.text
+    assert "You can close this page" in result.dom.text
     assert result.auto_close_ms is not None
     assert 2000 <= int(result.auto_close_ms) <= 3000
     if tick_terms:
@@ -774,7 +774,7 @@ async def test_a_wrong_identifier_is_a_404_with_one_body_that_names_no_identifie
 
     for response in (wrong_a, wrong_b, wrong_script, missing_path):
         assert response.status == 404
-        assert "重新呼叫" in response.body and "login" in response.body
+        assert "call login again" in response.body and "login" in response.body
         assert "text/html" in response.headers.get("Content-Type", "")
         assert correct not in response.body, "the 404 body names the correct identifier"
     assert wrong_a.body == wrong_b.body, "two different wrong identifiers got different bodies"
@@ -989,12 +989,12 @@ async def test_a_terms_record_that_cannot_be_written_leaves_login_ok_without_aut
     assert relogin.has_password_field
     assert result.state == "login-ok"
     assert result.outcome() == "ok"
-    assert "補同意條款" in result.text_of("terms-result"), (
+    assert "Review CAD terms" in result.text_of("terms-result"), (
         "the terms result does not point at re-entering the password to record the terms"
     )
     assert result.has("relogin"), "the failed terms record offers no relogin control"
     assert result.auto_close_ms is None, "a failed terms record still auto-closes the page"
-    assert "已登入" in result.dom.text and "到期" not in result.dom.text, (
+    assert "Signed in" in result.dom.text and "expires" not in result.dom.text, (
         "the status line after a failed terms record is not 已登入 without an expiry time"
     )
     assert await _bounded(stack.terms.accepted(CHECK_A["userCode"])) == frozenset(), (

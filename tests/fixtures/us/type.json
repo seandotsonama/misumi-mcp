@@ -1,0 +1,72 @@
+{
+  "totalCount": 1,
+  "seriesList": [
+    {
+      "departmentCode": "mech",
+      "categoryCode": "M0101000000",
+      "categoryName": "Linear Shafts",
+      "seriesCode": "110302634310",
+      "seriesName": "Linear Shaft - Straight, Precision",
+      "brandCode": "MSM1",
+      "brandUrlCode": "misumi",
+      "brandName": "MISUMI",
+      "seriesStatus": "1",
+      "productImageList": [
+        {
+          "type": "1",
+          "url": "//us.misumi-ec.com/linked/material/mech/MSM1/PHOTO/10302634310.jpg",
+          "comment": "Linear Shaft - Straight, Precision"
+        }
+      ],
+      "catchCopy": "<strong>Custom Linear Shaft Alterations at Low Cost. Wrench flats, set screw flats, and other machining options available, please click <a title=\"Here\" href=\"https://us.misumi-ec.com/pdf/fa/2010/p0105.pdf\" target=\"_blank\">Here</a>.</strong><br>No setup fee. No minimum order quantity. Fast turnaround.<br><br><strong>[Diameter range]</strong> 3mm - 50mm<br><strong>[Length range]</strong>25mm - 1500mm. Use the alteration LKC to specify the length in 0.1mm increment.<br><strong>[Ship days]</strong> 3 days - 7 days.<br><br><strong>Inch option available</strong>, please click <a title=\"Here\" href=\"https://us.misumi-ec.com/vona2/mech/M0100000000/M0101000000/\" target=\"_blank\">Here</a>.<br><br><strong>Clean processed version also available</strong>, please click <a title=\"Here\" href=\"https://us.misumi-ec.com/vona2/detail/110310639269/\" target=\"_blank\">Here</a>.<br><strong>How to Choose between Linear Shafts, Posts, and Rotary Shafts, please click <a title=\"Here\" href=\"https://us.misumi-ec.com/blog/how-to-choose-between-linear-shafts-posts-rotary-shafts/?srsltid=AfmBOoq4TLrrBxcZEh_ssk4yf_ZM8LIJsyMowYDtlYiJ5-hpZ_YZ0luA\" target=\"_blank\">Here</a></strong>.",
+      "maxPiecesPerPackage": 1,
+      "minStandardDaysToShip": 1,
+      "maxStandardDaysToShip": 1,
+      "directCartType": "1",
+      "priceCheckLessFlag": "1",
+      "recommendFlag": "0",
+      "iconTypeList": [
+        {
+          "iconType": "5",
+          "iconTypeDisp": "New Pricing "
+        },
+        {
+          "iconType": "7",
+          "iconTypeDisp": "Lead Time Reduction"
+        }
+      ],
+      "volumeDiscountFlag": "0",
+      "cValueFlag": "0",
+      "pictList": [
+        {
+          "pict": "Rapid Design",
+          "pictComment": "Compatible with Rapid Design for SolidWorks"
+        }
+      ],
+      "cadTypeList": [
+        {
+          "cadType": "1",
+          "cadTypeDisp": "2D"
+        },
+        {
+          "cadType": "2",
+          "cadTypeDisp": "3D"
+        }
+      ],
+      "misumiFlag": "1",
+      "packageSpecFlag": "0",
+      "normalizedKeyword": "SFJ6-100",
+      "searchedKeyword": "SFJ6-100",
+      "partNumber": "SFJ6-100",
+      "innerCode": "MDM00000529280",
+      "completeType": "4",
+      "stockItemFlag": "0",
+      "unitCodeList": [],
+      "promptDeliveryFlag": "0",
+      "specialShipmentFlag": "0"
+    }
+  ],
+  "currencyCode": "USD",
+  "normalizeFlag": "0",
+  "convertFlag": "0"
+}

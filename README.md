@@ -1,112 +1,139 @@
-# misumi-mcp
+# MISUMI US MCP — hardened fork
 
-[![PyPI](https://img.shields.io/pypi/v/misumi-mcp)](https://pypi.org/project/misumi-mcp/)
-[![Python](https://img.shields.io/pypi/pyversions/misumi-mcp)](https://pypi.org/project/misumi-mcp/)
-[![License: MIT](https://img.shields.io/github/license/jasoncychueh/misumi-mcp)](LICENSE)
-[![GitHub](https://img.shields.io/github/stars/jasoncychueh/misumi-mcp?style=social)](https://github.com/jasoncychueh/misumi-mcp)
+An MCP server for the [MISUMI US catalog](https://us.misumi-ec.com/): search parts,
+read specifications, configure part numbers, check USD prices and availability,
+and download supported CAD formats. This fork is based on
+[jasoncychueh/misumi-mcp](https://github.com/jasoncychueh/misumi-mcp), originally
+written for MISUMI Taiwan. The original MIT license and attribution are retained.
 
-讓 AI agent 使用 MISUMI 台灣型錄（tw.misumi-ec.com）的 MCP server。密碼只在本機登入頁由真人輸入，不經過 LLM。
+The server uses the site's JSON APIs and client-side throttling. If a service blocks
+a request, the server stops and reports the cooldown; it does not bypass challenges.
+Passwords are entered by the user on a local sign-in page and never pass through MCP.
 
-執行時只用一般 HTTP 呼叫 MISUMI 網站本來就在用的 JSON API，不使用瀏覽器自動化。內建用戶端節流，被網站的 bot 防護擋下時會停止並告訴 agent 暫停一段時間。
+## Install this fork
 
-## Hardened fork setup
+Requires macOS/Linux and Python 3.11+. Read [SECURITY.md](SECURITY.md) for the
+security boundaries. The upstream PyPI package does **not** contain the US changes
+or this fork's security fixes. Do not install it with `uvx misumi-mcp`.
 
-This fork targets macOS/Linux with Python 3.11+. Read [SECURITY.md](SECURITY.md)
-for security boundaries, CADENAS limitations, and the tested launch configuration.
-The upstream PyPI package does **not** contain these fixes. Use a reviewed checkout
-of this fork and its committed dependency lockfile:
+Clone this fork into a dedicated directory, check out a reviewed commit, then run:
+
+```sh
+uv sync --locked --no-dev
+uv run --locked --no-dev --project /absolute/path/to/misumi-mcp misumi-mcp
+```
+
+For Codex, register the already installed executable from that pinned checkout:
+
+```sh
+codex mcp add misumi -- /absolute/path/to/misumi-mcp/.venv/bin/misumi-mcp
+```
+
+Restart the MCP connection after changing its configuration. Keeping the installed
+checkout separate from a development checkout prevents edits from changing the
+running server. Updates require reviewing and explicitly selecting another commit.
+
+## US scope and migration
+
+All production catalog, pricing, authentication and product URLs target MISUMI US.
+There is no region switch or fallback to Taiwan. Tool descriptions and the local
+sign-in page are in English. Prices include their currency; US responses use USD.
+Specifications retain the site's native units, so an inch dimension must not be
+silently interpreted as millimeters or vice versa. US specification codes can differ
+from Taiwan codes even for the same series; obtain codes from the US tool responses.
+
+US credentials and consent use `session-us.json` and `terms-us.json`, with separate
+locks. Legacy `session.json` and `terms.json` are ignored and left untouched even
+when `MISUMI_MCP_DATA_DIR` is unchanged. Sign in with a US account and review the US
+terms again. Do not copy Taiwan tokens or consent into the US files.
+
+Anonymous US categories, part lookup, configuration, CAD metadata and USD pricing
+were verified on December 9, 2026. US sign-in, stored-session validation, CAD consent
+and customer pricing were subsequently verified, including token renewal.
+Signed-in Chrome successfully downloaded the sample STEP file. Automatic MCP
+downloads still receive `not_processed` from the US site's Akamai edge before a
+job ticket or file URL is returned. The client uses the canonical trailing-slash
+CAD endpoints, recognizes this rejection, applies a host cooldown, and returns
+the product link for manual browser download. Automatic CAD remains unresolved.
+See [US observations](docs/misumi-us-site-facts.md) for the investigation and limits.
+
+## Tools
+
+| Tool | Purpose | Login needed |
+|---|---|---|
+| `browse_categories` | Browse the English US category tree | No |
+| `search_parts` | Search by keyword, part number, category or specification filters | No |
+| `get_series` | Read specifications, choices, native units and numeric ranges | No |
+| `resolve_part_number` | Select specifications and obtain a complete part number | No |
+| `get_price` | Return currency, unit/quantity prices, shipping days and availability | No; customer pricing needs login |
+| `download_cad` | Download SolidWorks or STEP AP214 CAD, or return manual US links | Yes, plus applicable consent |
+| `login` | Return a local page for the user to sign in and review terms | — |
+| `logout` | Delete the US session and notify MISUMI US | — |
+| `get_login_status` | Check the US session, expiration and consent | — |
+
+Typical flow: search → get series → resolve part number → price or CAD.
+Unsupported CAD providers return a manual-download result and a US product link.
+Automatic CADENAS rule execution remains disabled without independently reviewed
+script hashes. RapidDesign and SMC adapters retain automatic download support,
+subject to the existing allowlist and account-dependent validation noted above.
+
+## Sign in
+
+1. Ask the agent to call `login` and open the returned local URL.
+2. Enter your **MISUMI US** login ID and password in the browser. Review the linked
+   terms and select only those you accept; consent can be added later by signing in again.
+3. Ask the agent to check `get_login_status`.
+
+The page binds to `127.0.0.1` and uses a random URL identifier. Passwords are forwarded
+once over HTTPS to MISUMI US and are not saved or logged. US session/renewal tokens
+are saved as plaintext in owner-only files, not encrypted in Keychain. Logout removes
+the saved US session; consent remains associated with its account. Multiple local
+server processes can share the same private data directory.
+
+## Configuration
+
+All variables are optional. The default data directory on macOS is
+`~/Library/Application Support/misumi-mcp`; Linux uses
+`$XDG_DATA_HOME/misumi-mcp` or `~/.local/share/misumi-mcp`. Windows is not supported
+by this fork's POSIX file-permission policy.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `MISUMI_MCP_DATA_DIR` | Platform user-data directory | Private session, consent and throttle state |
+| `MISUMI_MCP_DOWNLOADS_DIR` | `<data_dir>/downloads` | Separate CAD output directory |
+| `MISUMI_MCP_AUTH_BIND_PORT` | Random local port | Requires AUTH_BASE_URL if set |
+| `MISUMI_MCP_AUTH_BASE_URL` | Local loopback URL | Requires AUTH_BIND_PORT if set |
+| `MISUMI_MCP_MIN_REQUEST_INTERVAL_SECONDS` | `1.0` | Minimum interval between requests |
+| `MISUMI_MCP_HOURLY_REQUEST_CAP` | `300` | Rolling hourly request limit |
+| `MISUMI_MCP_BLOCK_COOLDOWN_SECONDS` | `900` | Per-host cooldown after blocking |
+| `MISUMI_MCP_CAD_TIMEOUT_SECONDS` | `60` | Total CAD operation deadline |
+| `MISUMI_MCP_RULES_MANIFEST` | Unset | Reviewed SHA-256 hashes; absent means no remote rule execution |
+| `MISUMI_MCP_RULES_EVAL_TIMEOUT_SECONDS` | `10` | Rule evaluation time limit |
+| `MISUMI_MCP_RULES_MEMORY_LIMIT_MB` | `256` | Rule evaluation memory limit |
+| `MISUMI_MCP_HTTP_CONNECT_TIMEOUT_SECONDS` | `10` | Connection timeout |
+| `MISUMI_MCP_HTTP_TOTAL_TIMEOUT_SECONDS` | `30` | HTTP request timeout |
+| `MISUMI_MCP_RESTORE_TIMEOUT_SECONDS` | `15` | Background session restoration timeout |
+| `MISUMI_MCP_STATE_LOCK_TIMEOUT_SECONDS` | `90` | Must exceed twice the HTTP timeout plus request interval |
+| `MISUMI_MCP_LOG_LEVEL` | `INFO` | Logging to stderr only |
+
+Keep state outside shared, synchronized or agent-accessible workspaces. Downloaded
+CAD can use a separate directory. The default loopback login is recommended; remote
+relays need HTTPS and a trusted relay. Inherited HTTP proxy settings are ignored.
+DNS results must be public. CAD downloads require HTTPS port 443 and an exact
+approved hostname; redirects are disabled. New hosts require a reviewed code change.
+
+## Development
 
 ```sh
 uv sync --locked
-uv run --locked --project /absolute/path/to/misumi-mcp misumi-mcp
+uv run --locked ruff check .
+uv run --locked pytest -q
 ```
 
-For an MCP client, use command `uv` with arguments
-`["run", "--locked", "--project", "/absolute/path/to/misumi-mcp", "misumi-mcp"]`.
-Pin the checkout to the reviewed commit before connecting the client. These commands
-are instructions, not an automatic MCP client registration.
+CI runs lint and offline regression tests on Linux and macOS. Historical Taiwan
+response fixtures remain parser regression inputs; they are not used at runtime.
+US fixtures and regional isolation tests cover this migration. Live CADENAS tests
+remain opt-in via `MISUMI_MCP_TEST_LIVE_RULES=1` and are not part of normal validation.
+Automatic upstream PyPI publishing is disabled.
 
-## 登入
-
-登入分三步，真人只需要在第二步輸入一次帳密：
-
-1. agent 呼叫 `login`。工具不接受帳號或密碼，只回傳本機登入頁的網址。
-2. 請真人在瀏覽器開啟該網址，輸入 MISUMI 的帳號與密碼。頁面上同時列出三份 CAD 資料使用條款（MISUMI、CADENAS、SMC），每份附官方原文連結與各自的勾選框；下載 CAD 前需要勾選對應的條款，不勾選也可以登入。登入成功後頁面顯示結果，並嘗試自動關閉分頁（瀏覽器不允許時請手動關閉）。
-3. agent 呼叫 `get_login_status` 確認已登入，以及哪些條款已同意、哪些還缺。
-
-要點：
-
-- 登入頁只綁定 `127.0.0.1`，網址含每次啟動隨機產生的識別，沒有識別的請求一律回 404。
-- 帳密只會轉送給 MISUMI 一次，不存檔、不寫入 log、不出現在工具回應中。
-- 條款同意只能在登入頁上、帳密被 MISUMI 接受的同一次送出時記錄。agent 沒有任何工具或參數可以代替真人同意。
-- 同意記錄綁定帳號，登出後仍然保留；換另一個帳號登入時，該帳號需要自己同意。已登入時開啟登入頁只會顯示目前狀態；要補同意條款，請按頁面上的「補同意條款」，重新輸入帳密並勾選缺少的條款。
-- 登入狀態保存在資料目錄，重新啟動 server 後不需要重新登入。access token 約一小時到期，到期前會自動續期；續期被 MISUMI 明確拒絕時才會清除登入，這時請重新呼叫 `login`。
-- 多個 server 行程（例如同時開了兩個 Claude Code session）可以共用同一個資料目錄，登入與條款同意互相可見。
-- 呼叫 `logout` 會通知 MISUMI 並刪除本機保存的登入，同意記錄保留。
-
-### 真人和 server 不在同一台機器
-
-遠端 harness 的情況下，同時設定 `MISUMI_MCP_AUTH_BIND_PORT` 與 `MISUMI_MCP_AUTH_BASE_URL`：server 綁定 `127.0.0.1:<port>`，`login` 回傳以 `MISUMI_MCP_AUTH_BASE_URL` 為基底的網址，由 harness 負責把這個對外網址接到該埠。兩個變數只設定一個時，server 會在啟動時失敗並說明原因。對外網址應該是 `https://`，否則帳密會以明文經過 harness 的轉接，啟動時會在 log 寫出警告。
-
-## 目前提供的工具
-
-| 工具 | 說明 | 需要登入 |
-|---|---|---|
-| `search_parts` | 以關鍵字、型號或分類代碼搜尋零件系列，可依規格篩選；輸入剛好是完整型號時直接回傳型號與所屬系列 | 否 |
-| `browse_categories` | 瀏覽 MISUMI 的分類樹，取得 `search_parts` 用的分類代碼 | 否 |
-| `get_series` | 讀取一個系列的規格欄、可選值與數值範圍，以及是否有 3D CAD | 否 |
-| `resolve_part_number` | 依規格值逐步縮小系列，直到組出完整型號；完整時附上 CAD 能否自動下載 | 否 |
-| `get_price` | 查詢完整型號在各數量下的單價、含稅價、金額、出貨天數與可訂購數量；登入時是客戶價，未登入是定價 | 否（登入才有客戶價） |
-| `download_cad` | 下載完整型號的 3D CAD（SolidWorks 或 STEP AP214）到本機，並寫入 MISUMI 的下載歷史；無法自動下載時回傳給真人手動下載的網址 | 是，且要同意 CAD 條款 |
-| `login` | 回傳本機登入頁網址，請真人開啟並輸入帳號密碼、勾選 CAD 條款 | — |
-| `logout` | 登出 MISUMI 並刪除本機保存的登入；已同意的條款保留 | — |
-| `get_login_status` | 是否已登入、到期時間、已同意與尚未同意的條款；快到期時會先續期 | — |
-
-一般的使用順序：`search_parts`（或 `browse_categories` 找分類）→ `get_series` 看規格 → `resolve_part_number` 組出完整型號 → `get_price` 查價、`download_cad` 下載 CAD。
-
-## 環境變數
-
-所有變數都是選用的，未設定時使用預設值。
-
-| 變數 | 預設值 | 說明 |
-|---|---|---|
-| `MISUMI_MCP_DATA_DIR` | Windows：`%LOCALAPPDATA%\misumi-mcp`；其他平台依該平台的使用者資料目錄慣例 | 資料目錄：登入狀態、條款同意記錄、節流狀態；沒有設定 `MISUMI_MCP_DOWNLOADS_DIR` 時也放下載的 CAD 檔 |
-| `MISUMI_MCP_DOWNLOADS_DIR` | （未設定，使用 `<資料目錄>/downloads`） | 下載的 CAD 檔放在這裡，不存在時自動建立；登入狀態等仍留在資料目錄。用於讓 agent 讀得到下載的檔案，同時不讓它讀到資料目錄裡的登入狀態。無法建立或寫入時，`download_cad` 回錯誤並附上路徑 |
-| `MISUMI_MCP_AUTH_BIND_PORT` | （未設定，使用臨時埠） | 登入頁綁定的埠；必須和 `MISUMI_MCP_AUTH_BASE_URL` 一起設定 |
-| `MISUMI_MCP_AUTH_BASE_URL` | （未設定） | `login` 回傳的網址基底；必須和 `MISUMI_MCP_AUTH_BIND_PORT` 一起設定 |
-| `MISUMI_MCP_MIN_REQUEST_INTERVAL_SECONDS` | `1.0` | 兩個對外請求之間的最小間隔（所有主機、所有行程合計） |
-| `MISUMI_MCP_HOURLY_REQUEST_CAP` | `300` | 滾動一小時內的請求數上限 |
-| `MISUMI_MCP_BLOCK_COOLDOWN_SECONDS` | `900` | 被 bot 防護擋下後，對該主機停止請求的秒數 |
-| `MISUMI_MCP_CAD_TIMEOUT_SECONDS` | `60` | 整個 CAD 下載流程的期限 |
-| `MISUMI_MCP_RULES_EVAL_TIMEOUT_SECONDS` | `10` | CADENAS 規則 JS 單次求值的時限 |
-| `MISUMI_MCP_RULES_MEMORY_LIMIT_MB` | `256` | CADENAS 規則 JS 的記憶體上限 |
-| `MISUMI_MCP_HTTP_CONNECT_TIMEOUT_SECONDS` | `10` | 單一請求的連線時間上限 |
-| `MISUMI_MCP_HTTP_TOTAL_TIMEOUT_SECONDS` | `30` | 單一請求的總時間上限 |
-| `MISUMI_MCP_RESTORE_TIMEOUT_SECONDS` | `15` | 啟動時確認保存的登入的時間上限（在背景進行，不阻塞啟動） |
-| `MISUMI_MCP_STATE_LOCK_TIMEOUT_SECONDS` | `90` | 取得資料目錄中狀態檔的鎖的等待上限；必須大於 `2 × (HTTP_TOTAL_TIMEOUT_SECONDS + MIN_REQUEST_INTERVAL_SECONDS)` |
-| `MISUMI_MCP_LOG_LEVEL` | `INFO` | log 等級（`DEBUG`、`INFO`、`WARNING`、`ERROR`、`CRITICAL`）；log 只寫到 stderr |
-
-## Proxy
-
-This fork uses direct HTTPS connections and ignores inherited proxy settings.
-DNS results must be public addresses. CAD downloads additionally require an exact
-approved hostname and port 443. Redirects remain disabled. Deployments requiring
-an enterprise proxy need a separately reviewed network policy.
-
-## 開發
-
-```
-uv run pytest          # 不連 MISUMI；live 測試需用 -m live 明確選取
-uv run ruff check .
-```
-
-CADENAS 的規則 JS 是第三方程式碼，不放在 repo 裡。只有明確設定 `MISUMI_MCP_TEST_LIVE_RULES=1` 時才會從 CADENAS 的公開路徑下載到 `tests/.cadenas-cache/`，之後重複使用；下載不到時，相關測試會略過。
-
-## Fork validation
-
-GitHub Actions runs lint and offline regression tests on macOS and Linux.
-Automatic publishing to the upstream PyPI package is disabled in this fork.
-
-## 授權
-
-MIT，見 [LICENSE](LICENSE)。
+MIT license: [LICENSE](LICENSE).

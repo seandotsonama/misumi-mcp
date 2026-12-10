@@ -18,7 +18,7 @@ from misumi_mcp.config import ConfigError, load_settings
 
 
 async def test_state_private_even_with_permissive_umask(tmp_path, monkeypatch):
-    state = make_state(tmp_path / "state", "session.json", "session.lock")
+    state = make_state(tmp_path / "state", "session-us.json", "session-us.lock")
     original_replace = os.replace
     modes = []
 
@@ -30,7 +30,7 @@ async def test_state_private_even_with_permissive_umask(tmp_path, monkeypatch):
     mask = os.umask(0)
     try:
         await state.update(lambda _: {"session_id": "synthetic-secret"})
-        path = tmp_path / "state" / "session.json"
+        path = tmp_path / "state" / "session-us.json"
         assert modes == [0o600]
         assert path.stat().st_mode & 0o777 == 0o600
         assert path.parent.stat().st_mode & 0o777 == 0o700
@@ -47,8 +47,8 @@ async def test_state_private_even_with_permissive_umask(tmp_path, monkeypatch):
 async def test_state_refuses_linked_files(tmp_path, link):
     victim = tmp_path / "victim"
     victim.write_text('{"secret": "untouched"}')
-    state = make_state(tmp_path / "state", "session.json", "session.lock")
-    path = tmp_path / "state" / "session.json"
+    state = make_state(tmp_path / "state", "session-us.json", "session-us.lock")
+    path = tmp_path / "state" / "session-us.json"
     if link == "symlink":
         path.symlink_to(victim)
     else:

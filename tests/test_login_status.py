@@ -364,7 +364,7 @@ async def test_the_login_page_of_an_expired_login_shows_the_outcome_of_the_renew
         "the password form was shown or hidden against the renewal outcome"
     )
     if renewal == "unreachable":
-        assert "暫時無法確認" in html, "the unconfirmed login was not explained on the page"
+        assert "refresh status is unconfirmed" in html, "the unconfirmed login was not explained on the page"
 
 
 # ---- T-193 ------------------------------------------------------------------
@@ -568,7 +568,7 @@ async def test_an_unrecognized_200_renewal_does_not_raise_and_keeps_the_saved_se
         saved.session_id,
         saved.refresh_token_hash,
         saved.expires_at,
-    ), "session.json changed although MISUMI's answer could not be recognized"
+    ), "session-us.json changed although MISUMI's answer could not be recognized"
 
 
 @pytest.mark.case("T-194")
@@ -627,7 +627,7 @@ async def test_a_refused_renewal_reports_logged_out(built, data_dir, upstream, m
 @pytest.mark.case("T-194")
 @pytest.mark.asyncio
 async def test_a_busy_state_file_makes_status_raise_state_busy(built, data_dir, upstream, clock):
-    """另一個行程長時間持有資料目錄的狀態鎖（locks/session.lock）：狀態鎖逾時後 raise StateBusy。
+    """另一個行程長時間持有資料目錄的狀態鎖（locks/session-us.lock）：狀態鎖逾時後 raise StateBusy。
 
     鎖由 filelock 的另一個控制代碼持有，效果與另一個 misumi-mcp 行程相同（設計的錯誤情境 17）。
     """
@@ -639,7 +639,7 @@ async def test_a_busy_state_file_makes_status_raise_state_busy(built, data_dir, 
         http_total_timeout_seconds=0.5,
         state_lock_timeout_seconds=1.2,  # 大於 2 × (0.5 + 0)，設定檢查會接受
     )
-    holder = FileLock(str(data_dir / "locks" / "session.lock"))
+    holder = FileLock(str(data_dir / "locks" / "session-us.lock"))
     holder.acquire()
     try:
         with pytest.raises(StateBusy):
@@ -1160,8 +1160,8 @@ async def test_status_with_the_login_port_taken_gives_one_message_expiry_first_t
     )
     message = status.get("message")
     assert isinstance(message, str) and message.strip(), "the status did not carry one message"
-    expired_at = message.find("登入已過期")
-    unavailable_at = message.find("無法啟動")
+    expired_at = message.find("session expired")
+    unavailable_at = message.find("could not start")
     assert expired_at != -1, "the message does not explain that the login has expired"
     assert unavailable_at != -1, "the message does not explain that the login page did not start"
     assert expired_at < unavailable_at, (

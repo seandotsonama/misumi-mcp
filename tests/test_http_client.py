@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import socket
 import time
 from pathlib import Path
@@ -21,6 +22,63 @@ def _closed_loopback_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
         probe.bind(("127.0.0.1", 0))
         return probe.getsockname()[1]
+
+
+@pytest.mark.asyncio
+async def test_akamai_json_rejection_cools_down_across_clients_without_logging_reference(
+    make_client, upstream, caplog
+):
+    http = make_client()
+    reference = "synthetic-private-edge-reference"
+    upstream.route(
+        "GET",
+        "/guarded",
+        Reply(
+            status=200,
+            body=json.dumps(
+                {"status": "not_processed", "http_status": 200, "reference": reference}
+            ).encode(),
+            headers={"Server": "AkamaiGHost", "Content-Type": "application/json; charset=utf-8"},
+        ),
+    )
+    with pytest.raises(Blocked) as first:
+        await http.request(http_get(upstream.url("/guarded")))
+    assert first.value.kind.value == "akamai"
+    with pytest.raises(Blocked) as second:
+        await make_client().request(http_get(upstream.url("/guarded")))
+    assert second.value.until == first.value.until
+    assert upstream.count("/guarded") == 1
+    assert reference not in caplog.text
+    assert reference not in str(first.value)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("server", "body"),
+    [
+        ("Vercel", b'{"status":"not_processed","http_status":200,"reference":"example"}'),
+        ("AkamaiGHost", b'{"status":"not_processed"}'),
+        ("AkamaiGHost", b'{"status":"1","outPutPath":"example"}'),
+        ("AkamaiGHost", b"[]"),
+        ("AkamaiGHost", b"not-json"),
+    ],
+)
+async def test_other_json_responses_do_not_trigger_edge_cooldown(
+    make_client, upstream, server, body
+):
+    http = make_client()
+    upstream.route(
+        "GET",
+        "/reply",
+        Reply(
+            body=body,
+            headers={"Server": server, "Content-Type": "application/json"},
+        ),
+    )
+    for _ in range(2):
+        response = await http.request(http_get(upstream.url("/reply")))
+        assert response.body == body
+    assert upstream.count("/reply") == 2
 
 
 @pytest.mark.case("T-53")
@@ -220,7 +278,7 @@ async def test_every_request_carries_the_fixed_browser_identity(make_client, ups
     assert "HeadlessChrome" not in user_agent
     assert "aiohttp" not in user_agent.lower(), "the library default User-Agent leaked through"
     for record in seen:
-        assert "zh-TW" in record.headers.get("accept-language", ""), "Accept-Language is not zh-TW"
+        assert "en-US" in record.headers.get("accept-language", ""), "Accept-Language is not zh-TW"
 
 
 # 連線上限（http_connect_timeout_seconds）沒有在這裡重現：loopback 上的連線不會逾時，

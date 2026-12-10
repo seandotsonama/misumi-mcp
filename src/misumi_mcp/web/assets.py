@@ -10,8 +10,8 @@ import json
 
 # 一次性識別失效或路徑不存在時的說明；伺服器的 404 頁與腳本的 404 訊息共用這一句。
 NOT_FOUND_MESSAGE = (
-    "這個登入網頁的網址已失效（例如 misumi-mcp 已重新啟動）或不正確。"
-    "請 AI agent 重新呼叫 `login`，取得新的登入網址。"
+    "This sign-in URL has expired or is incorrect. Ask the AI to call login "
+    "again to obtain a new local sign-in URL."
 )
 
 STYLE_CSS = """\
@@ -46,8 +46,8 @@ _PAGE_JS_TEMPLATE = """\
 
   var NOT_FOUND_MESSAGE = __NOT_FOUND_MESSAGE__;
   var GENERIC_ERROR_MESSAGE =
-    "登入沒有完成（無法連到本機登入網頁或回應錯誤）。請重新整理此頁再試一次。";
-  var CLOSE_REFUSED_MESSAGE = "瀏覽器不允許自動關閉這個分頁，請直接關閉它。";
+    "Sign-in did not complete. Refresh this local page and try again.";
+  var CLOSE_REFUSED_MESSAGE = "Your browser prevented this tab from closing. You can close it yourself.";
   // window.close() 之後頁面還在的話，就是瀏覽器不允許關閉。
   var CLOSE_CHECK_MS = 500;
 
@@ -141,7 +141,7 @@ _PAGE_JS_TEMPLATE = """\
     var button = form.querySelector("button[type=submit]");
     if (button) {
       button.disabled = true;
-      button.textContent = "登入中…";
+      button.textContent = "Signing in…";
     }
     fetch(form.action, {
       method: "POST",

@@ -547,10 +547,10 @@ async def test_the_download_log_has_the_sites_shape_with_the_quantity_one_price(
     assert body["catalogPrice"] == float(sales["salesUnitPriceBeforeDiscount"])
     assert body["catalogPrice"] != body["unitPrice"]
     assert body["totalPriceWithTaxes"] == float(sales["salesUnitPriceIncludingTax"])
-    assert body["days"] == f"{detail['leadTime']['actualShippingDays']}天"
+    assert body["days"] == f"{detail['leadTime']['actualShippingDays']} days"
     assert body["innerCd"] == detail["product"].get("ginnerCode", "")
     assert body["currencyCode"] == price["ccyCode"]
-    assert body["siteId"] == "ea307357-5e68-4e20-bd01-8a3139ce03f0"
+    assert body["siteId"] == "72c49146-6b86-4155-a63c-499b00972294"
     assert body["cadSection"] == "TEST"
     assert body["cadType"] == "3D"
     assert body["fileName"] == result.zip_path.name

@@ -1,0 +1,1060 @@
+{
+  "totalCount": 1,
+  "completeFlag": "1",
+  "unitProductFlag": "0",
+  "specList": [
+    {
+      "specCode": "00000042688",
+      "specCodeDisp": "C10",
+      "specName": "Shape",
+      "specType": "1",
+      "standardSpecFlag": "1",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000042718",
+      "specCodeDisp": "C12",
+      "specName": "Left End Shape",
+      "specType": "1",
+      "standardSpecFlag": "1",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000042685",
+      "specCodeDisp": "C13",
+      "specName": "Right End Shape",
+      "specType": "1",
+      "standardSpecFlag": "1",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000042705",
+      "specCodeDisp": "C15",
+      "specName": "Shaft End Perpendicularity",
+      "specType": "1",
+      "standardSpecFlag": "1",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028938",
+      "specCodeDisp": "C3",
+      "specName": "Material",
+      "specType": "1",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028939",
+      "specCodeDisp": "C4",
+      "specName": "Heat Treated",
+      "specType": "1",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028940",
+      "specCodeDisp": "C5",
+      "specName": "Surface Finish",
+      "specType": "1",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028941",
+      "specCodeDisp": "C6",
+      "specName": "Shaft Diameter D",
+      "specUnit": "mm",
+      "specType": "1",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028943",
+      "specCodeDisp": "C8",
+      "specName": "Length L",
+      "specUnit": "mm",
+      "specType": "2",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000028942",
+      "specCodeDisp": "C7",
+      "specName": "Shaft Fits Tolerance",
+      "specType": "1",
+      "standardSpecFlag": "0",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "00000119367",
+      "specCodeDisp": "C14",
+      "specName": "Tightening Tool Type",
+      "specType": "1",
+      "standardSpecFlag": "1",
+      "similarSearchType": "2"
+    },
+    {
+      "specCode": "jp000000022",
+      "specCodeDisp": "D2",
+      "specName": "Hardness",
+      "specType": "2",
+      "standardSpecFlag": "0",
+      "similarSearchType": "3"
+    },
+    {
+      "specCode": "jp000372446",
+      "specCodeDisp": "E1",
+      "specName": "Material Certificate",
+      "specType": "3",
+      "standardSpecFlag": "0",
+      "similarSearchType": "3"
+    },
+    {
+      "specCode": "jp000394798",
+      "specCodeDisp": "E2",
+      "specName": "Material Certificate: Material",
+      "specType": "3",
+      "standardSpecFlag": "0",
+      "similarSearchType": "3"
+    },
+    {
+      "specCode": "jp000394799",
+      "specCodeDisp": "E3",
+      "specName": "Material Certificate: Surface treatment",
+      "specType": "3",
+      "standardSpecFlag": "0",
+      "similarSearchType": "3"
+    }
+  ],
+  "regulationList": [],
+  "partNumberList": [
+    {
+      "unfitFlag": "0",
+      "fixedType": "4",
+      "innerCode": "MDM00000529280",
+      "zinnerCode": "30007000001",
+      "innerName": "",
+      "innerNameEnglish": "LINEAR SHAFT",
+      "partNumber": "SFJ6-100",
+      "fixedInfo": "MDM00000529280110302634310-15184782297907183117113089131|3099",
+      "internalPartNumber": "SFJ6-100",
+      "productCode": "SFJ6",
+      "typeCode": "SFJ",
+      "simpleFlag": "0",
+      "volumeDiscountFlag": "0",
+      "minStandardDaysToShip": 1,
+      "maxStandardDaysToShip": 1,
+      "rohsFlag": "2",
+      "discontinuedProductFlag": "0",
+      "partNumberCautionList": [],
+      "partNumberNoticeList": [],
+      "relatedLinkList": [],
+      "iconTypeList": [],
+      "cadTypeList": [
+        {
+          "cadType": "1",
+          "cadTypeDisp": "2D"
+        },
+        {
+          "cadType": "2",
+          "cadTypeDisp": "3D"
+        }
+      ],
+      "specValueList": [
+        {
+          "specValue": "a",
+          "specValueDisp": "Straight",
+          "specValueImageUrl": "//us.misumi-ec.com/linked/illustration/mech/M0101_C10_S_a.png",
+          "specCode": "00000042688",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "a",
+          "specValueDisp": "No Machining",
+          "specValueImageUrl": "//us.misumi-ec.com/linked/illustration/mech/M0101_C12_S_a.png",
+          "specCode": "00000042718",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "a",
+          "specValueDisp": "No Machining",
+          "specValueImageUrl": "//us.misumi-ec.com/linked/illustration/mech/M0101_C13_S_a.png",
+          "specCode": "00000042685",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "a",
+          "specValueDisp": "Perpendicularity (0.2)",
+          "specCode": "00000042705",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "00000028938.a!00018",
+          "specValueDisp": "[Steel] 52100 Bearing Steel Equivalent",
+          "originalSpecValue": "a",
+          "originalSpecValueDisp": "Steel",
+          "specCode": "00000028938",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "b",
+          "specValueDisp": "Induction Hardened",
+          "specCode": "00000028939",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "a",
+          "specValueDisp": "None",
+          "specCode": "00000028940",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "mig00000001498702",
+          "specValueDisp": "6",
+          "specCode": "00000028941",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "3",
+          "sourceTypeDisp": "check"
+        },
+        {
+          "specValue": "100",
+          "specValueDisp": "100",
+          "specCode": "00000028943",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "3",
+          "sourceTypeDisp": "check"
+        },
+        {
+          "specValue": "d",
+          "specValueDisp": "g6",
+          "specCode": "00000028942",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        },
+        {
+          "specValue": "a",
+          "specValueDisp": "None",
+          "specCode": "00000119367",
+          "childSpecValueList": [],
+          "specValueAttributeList": [],
+          "sourceType": "1",
+          "sourceTypeDisp": "dataSheet"
+        }
+      ],
+      "stockItemFlag": "0",
+      "promptDeliveryFlag": "0",
+      "specialShipmentFlag": "0",
+      "salesOrderStopFlag": "0"
+    }
+  ],
+  "cadIdList": [
+    "D2"
+  ],
+  "maxGuideCount": 7,
+  "guideCount": 7,
+  "unitCodeList": [],
+  "partNumberSpecList": [
+    {
+      "specCode": "00000028938",
+      "specName": "Material",
+      "specViewType": "10",
+      "openCloseType": "3",
+      "supplementType": "1",
+      "specNoticeText": "1045 and 304 should be used with Plain Bushings only",
+      "specValueList": [
+        {
+          "specValue": "a",
+          "specValueDisp": "Steel",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [
+            {
+              "specValue": "00000028938.a!00002",
+              "specValueDisp": "1045 Carbon Steel Equivalent",
+              "hiddenFlag": "1",
+              "selectedFlag": "0"
+            },
+            {
+              "specValue": "00000028938.a!00018",
+              "specValueDisp": "52100 Bearing Steel Equivalent",
+              "hiddenFlag": "0",
+              "selectedFlag": "0"
+            }
+          ],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "b",
+          "specValueDisp": "Stainless Steel",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [
+            {
+              "specValue": "00000028938.b!00005",
+              "specValueDisp": "304 Stainless Steel",
+              "hiddenFlag": "1",
+              "selectedFlag": "0"
+            },
+            {
+              "specValue": "00000028938.b!00017",
+              "specValueDisp": "SUS440C(13Cr) Stainless Steel Equivalent",
+              "hiddenFlag": "1",
+              "selectedFlag": "0"
+            }
+          ],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "00000028939",
+      "specName": "Heat Treated",
+      "specViewType": "2",
+      "openCloseType": "3",
+      "supplementType": "1",
+      "specNoticeText": "Not Hardened shafts should be used with Plain Bushings only",
+      "specValueList": [
+        {
+          "specValue": "a",
+          "specValueDisp": "Not Hardened",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "b",
+          "specValueDisp": "Induction Hardened",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "00000028940",
+      "specName": "Surface Finish",
+      "specViewType": "2",
+      "openCloseType": "3",
+      "supplementType": "1",
+      "specValueList": [
+        {
+          "specValue": "a",
+          "specValueDisp": "None",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "b",
+          "specValueDisp": "Hard Chrome",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "c",
+          "specValueDisp": "Low Temperature Black Chrome",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "00000028941",
+      "specName": "Shaft Diameter D",
+      "specUnit": "mm",
+      "specViewType": "9",
+      "openCloseType": "3",
+      "supplementType": "2",
+      "specImageUrl": "//us.misumi-ec.com/linked/illustration/mech/M0101_C6_F.png",
+      "specValueList": [
+        {
+          "specValue": "mig00000001501791",
+          "specValueDisp": "3",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001499510",
+          "specValueDisp": "4",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001499020",
+          "specValueDisp": "5",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498702",
+          "specValueDisp": "6",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498696",
+          "specValueDisp": "8",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498387",
+          "specValueDisp": "10",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498626",
+          "specValueDisp": "12",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498405",
+          "specValueDisp": "13",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498434",
+          "specValueDisp": "15",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498350",
+          "specValueDisp": "16",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498985",
+          "specValueDisp": "18",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498796",
+          "specValueDisp": "20",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498819",
+          "specValueDisp": "25",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498332",
+          "specValueDisp": "30",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498588",
+          "specValueDisp": "35",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498341",
+          "specValueDisp": "40",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001498571",
+          "specValueDisp": "50",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "00000028943",
+      "specName": "Length L",
+      "specUnit": "mm",
+      "specViewType": "9",
+      "openCloseType": "3",
+      "supplementType": "2",
+      "specImageUrl": "//us.misumi-ec.com/linked/illustration/mech/M0101_C8_F.png",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValue": "100",
+        "specValueRangeList": [
+          {
+            "minValue": 15,
+            "maxValue": 900,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [
+        {
+          "specValue": "mig00000001503318",
+          "specValueDisp": "100",
+          "hiddenFlag": "1",
+          "selectedFlag": "1",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001507382",
+          "specValueDisp": "200",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "mig00000001503893",
+          "specValueDisp": "300",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "00000028942",
+      "specName": "Shaft Fits Tolerance",
+      "specViewType": "9",
+      "openCloseType": "3",
+      "supplementType": "1",
+      "detailHtml": "",
+      "specValueList": [
+        {
+          "specValue": "b",
+          "specValueDisp": "f8",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "d",
+          "specValueDisp": "g6",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "e",
+          "specValueDisp": "h5",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "jp000000022",
+      "specName": "Hardness",
+      "specViewType": "2",
+      "openCloseType": "3",
+      "supplementType": "1",
+      "specValueList": [
+        {
+          "specValue": "mig00000000010086",
+          "specValueDisp": "Induction Hardened (56HRC~)",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    },
+    {
+      "specCode": "typeCode",
+      "specName": "type",
+      "specViewType": "3",
+      "specValueList": [
+        {
+          "specValue": "PSFG",
+          "specValueDisp": "PSFG",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "PSFJ",
+          "specValueDisp": "PSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "PSFU",
+          "specValueDisp": "PSFU",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "PSSFG",
+          "specValueDisp": "PSSFG",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "PSSFJ",
+          "specValueDisp": "PSSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "PSSFU",
+          "specValueDisp": "PSSFU",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "RSFJ",
+          "specValueDisp": "RSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "RSSFJ",
+          "specValueDisp": "RSSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "SFJ",
+          "specValueDisp": "SFJ",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "SFU",
+          "specValueDisp": "SFU",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "SSFJ",
+          "specValueDisp": "SSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "SSFU",
+          "specValueDisp": "SSFU",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        },
+        {
+          "specValue": "ZSFJ",
+          "specValueDisp": "ZSFJ",
+          "hiddenFlag": "1",
+          "selectedFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ]
+    }
+  ],
+  "groupSpecList": [],
+  "alterationSpecList": [
+    {
+      "specViewType": "4",
+      "supplementType": "1",
+      "specCode": "00000346375",
+      "specName": "L Dimension Tolerance",
+      "numericSpec": {
+        "specValueRangeList": []
+      },
+      "specValueList": [
+        {
+          "specValue": "mig00000009006676",
+          "specValueDisp": "LKC",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "defaultFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346377",
+      "specName": "Add Wrench Flats at One Location [SC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 0,
+            "maxValue": 92,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346362",
+      "specName": "Add Wrench Flats at Two Locations [WSC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 0,
+            "maxValue": 784,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346364",
+      "specName": "Dimension X",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 0,
+            "maxValue": 882,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "SP403209",
+      "specName": "Add Set Screw Flat at One Location [FC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 2,
+            "maxValue": 30,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346369",
+      "specName": "Add Set Screw Flats at Two Locations [WFC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 2,
+            "maxValue": 30,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346358",
+      "specName": "Dimension E",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 2,
+            "maxValue": 898,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [
+        {
+          "specValue": "0",
+          "specValueDisp": "0",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "defaultFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346378",
+      "specName": "Add V Groove at One Location [VC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 3,
+            "maxValue": 99,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "SP403161",
+      "specName": "Add V Grooves at Two Locations [WVC]",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 3,
+            "maxValue": 794,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346359",
+      "specName": "Dimension F",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 3,
+            "maxValue": 894,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    },
+    {
+      "specViewType": "9",
+      "supplementType": "1",
+      "specCode": "00000346357",
+      "specName": "A",
+      "specUnit": "mm",
+      "numericSpec": {
+        "hiddenFlag": "0",
+        "specValueRangeList": [
+          {
+            "minValue": 2,
+            "maxValue": 898,
+            "stepValue": 1
+          }
+        ]
+      },
+      "specValueList": [
+        {
+          "specValue": "0",
+          "specValueDisp": "0",
+          "hiddenFlag": "0",
+          "selectedFlag": "0",
+          "defaultFlag": "0",
+          "childSpecValueList": [],
+          "specValueAttributeList": []
+        }
+      ],
+      "selectedFlag": "0",
+      "hiddenFlag": "0"
+    }
+  ],
+  "cadTypeList": [
+    {
+      "cadType": "1",
+      "cadTypeDisp": "2D",
+      "hiddenFlag": "0",
+      "selectedFlag": "0"
+    },
+    {
+      "cadType": "2",
+      "cadTypeDisp": "3D",
+      "hiddenFlag": "0",
+      "selectedFlag": "0"
+    }
+  ],
+  "daysToShipList": [
+    {
+      "daysToShip": 0,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 1,
+      "hiddenFlag": "0",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 2,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 4,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 5,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 6,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 7,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    },
+    {
+      "daysToShip": 10,
+      "hiddenFlag": "1",
+      "selectedFlag": "0"
+    }
+  ],
+  "stockItem": {
+    "stockItemFlag": "0",
+    "hiddenFlag": "1"
+  },
+  "campaignItem": {
+    "campaignItemFlag": "0",
+    "hiddenFlag": "1",
+    "selectedFlag": "0"
+  },
+  "currencyCode": "USD"
+}

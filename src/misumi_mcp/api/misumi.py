@@ -57,7 +57,7 @@ _log = logging.getLogger(__name__)
 
 
 class MisumiApi:
-    """MISUMI 台灣的 JSON API。不擁有 `http`：由 `main` 建立與關閉。"""
+    """MISUMI US JSON API。不擁有 `http`：由 `main` 建立與關閉。"""
 
     def __init__(self, http: HttpClient, hosts: HostTable):
         self._http = http

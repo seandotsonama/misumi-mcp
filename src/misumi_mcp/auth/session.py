@@ -83,7 +83,7 @@ class LoginState(str, Enum):
 
     LOGGED_IN = "logged_in"
     LOGGED_OUT = "logged_out"
-    # 已過期，續期沒有完成（連線失敗、逾時、限速或封鎖冷卻）；session.json 保留。
+    # 已過期，續期沒有完成（連線失敗、逾時、限速或封鎖冷卻）；session-us.json 保留。
     EXPIRED_UNCONFIRMED = "expired_unconfirmed"
 
 
@@ -409,7 +409,7 @@ class AuthSession:
 
     @staticmethod
     async def _clear_rejected(txn: SessionTxn) -> None:
-        """只有 MISUMI 明確拒絕時才刪除 session.json。"""
+        """只有 MISUMI 明確拒絕時才刪除 session-us.json。"""
         await txn.delete()
         _log.warning("MISUMI rejected the session renewal; the stored login was cleared")
 

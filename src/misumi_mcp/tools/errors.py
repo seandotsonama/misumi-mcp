@@ -53,22 +53,21 @@ def error_response(exc: BaseException) -> dict:
     if isinstance(exc, Blocked):
         return {
             "error": (
-                f"{exc.host} 的 bot 防護（{exc.kind.value}）擋下了請求。請暫停，"
-                f"{_iso(exc.until)} 之後再試；在那之前不要重試。"
+                f"{exc.host} blocked the request ({exc.kind.value}). Do not retry before {_iso(exc.until)}."
             ),
             "host": exc.host,
             "blocked_until": _iso(exc.until),
         }
     if isinstance(exc, RateLimited):
         return {
-            "error": f"已達每小時的請求上限，請在 {_iso(exc.retry_at)} 之後再試。",
+            "error": f"The hourly request limit was reached. Retry after {_iso(exc.retry_at)}.",
             "retry_at": _iso(exc.retry_at),
         }
     if isinstance(exc, DeadlineExceeded):
-        return {"error": "這次操作超過時間上限而中止，可以稍後再試。"}
+        return {"error": "The operation exceeded its time limit. Try again later."}
     if isinstance(exc, UpstreamError):
         response: dict = {
-            "error": f"{exc.host} 沒有正常回應（{exc.detail}），可以稍後再試。",
+            "error": f"{exc.host} did not respond normally ({exc.detail}). Try again later.",
             "host": exc.host,
         }
         if exc.status is not None:
@@ -76,15 +75,16 @@ def error_response(exc: BaseException) -> dict:
         return response
     if isinstance(exc, StateBusy):
         return {
-            "error": ("另一個 misumi-mcp 行程正在使用資料目錄（或有程式開著狀態檔），請稍後再試。")
+            "error": (
+                "Another process is using the data directory or a state file. Try again later."
+            )
         }
     if isinstance(exc, SpecInputError):
         return {"error": exc.message, "problem": exc.problem, **exc.fields}
     if isinstance(exc, AmbiguousBrand):
         return {
             "error": (
-                f"型號 {exc.part_number} 屬於多個品牌（{', '.join(exc.brand_codes)}）。"
-                "請從這些品牌代碼中選一個，以 brand_code 參數指定後再呼叫 get_price。"
+                f"{exc.part_number} belongs to multiple brands. Select a brand_code from brand_codes and call get_price again."
             ),
             "code": "ambiguous_brand",
             "brand_codes": exc.brand_codes,
@@ -94,8 +94,7 @@ def error_response(exc: BaseException) -> dict:
     if isinstance(exc, ApiError):
         return {
             "error": (
-                f"MISUMI 回報錯誤 {exc.code}：{exc.message}。"
-                "請用 search_parts 或 resolve_part_number 確認代碼與型號。"
+                f"MISUMI US reported {exc.code}: {exc.message}. Check the code or part with search_parts or resolve_part_number."
             ),
             "code": exc.code,
         }
@@ -104,15 +103,16 @@ def error_response(exc: BaseException) -> dict:
         return cad_response
     if isinstance(exc, AuthRejected):
         return {
-            "error": "MISUMI 的登入已過期或被拒絕。請重新呼叫 login()，並請真人在回傳的網址登入。"
+            "error": "The MISUMI US session expired or was rejected. Call login and ask the user to sign in again."
         }
     if isinstance(exc, NotLoggedIn):
-        return {"error": "尚未登入 MISUMI。請呼叫 login()，並請真人在回傳的網址登入。"}
+        return {
+            "error": "Not signed in to MISUMI US. Call login and ask the user to sign in at the returned local URL."
+        }
     if isinstance(exc, LoginPageUnavailable):
         return {
             "error": (
-                f"本機登入頁無法啟動（{exc}）。請確認 MISUMI_MCP_AUTH_BIND_PORT 指定的埠沒有被"
-                "其他程式占用，或不指定埠後重新啟動。"
+                f"The local sign-in page could not start ({exc}). Check MISUMI_MCP_AUTH_BIND_PORT or restart without a fixed port."
             )
         }
     raise exc
@@ -121,13 +121,18 @@ def error_response(exc: BaseException) -> dict:
 def _cad_error_response(exc: BaseException) -> dict | None:
     """CAD 流程的例外；不是 CAD 的例外回 None。"""
     if isinstance(exc, CadStepFailed):
-        return {**error_response(exc.cause), "misumi_url": exc.misumi_url}
+        response = {**error_response(exc.cause), "misumi_url": exc.misumi_url}
+        if isinstance(exc.cause, Blocked):
+            response["error"] += (
+                " Automatic CAD download was rejected by the site. Open misumi_url "
+                "in your signed-in browser to download the CAD manually."
+            )
+        return response
     if isinstance(exc, TermsMissing):
-        titles = "、".join(TERMS_CATALOG[t].title for t in sorted(exc.missing))
+        titles = ", ".join(TERMS_CATALOG[t].title for t in sorted(exc.missing))
         return {
             "error": (
-                f"缺少必要的 CAD 條款同意：{titles}。請真人開啟登入頁（login_url）、重新輸入 "
-                "MISUMI 的帳號與密碼，並勾選這些條款後，再呼叫 download_cad。"
+                f"CAD consent is required for: {titles}. Ask the user to open login_url, sign in with their US account and review these terms before downloading."
             ),
             "missing_terms": sorted(t.value for t in exc.missing),
             # 這裡不能啟動登入頁，由 download_cad 補上網址。
@@ -136,15 +141,14 @@ def _cad_error_response(exc: BaseException) -> dict | None:
     if isinstance(exc, PartNotFound):
         return {
             "error": (
-                f"找不到型號 {exc.part_number}。請用 search_parts 或 resolve_part_number 確認型號。"
+                f"Part {exc.part_number} was not found. Check it with search_parts or resolve_part_number."
             ),
             "code": "part_not_found",
         }
     if isinstance(exc, PartIncomplete):
         return {
             "error": (
-                f"{exc.part_number} 不是完整型號（系列 {exc.series_code} 還需要選規格）。"
-                "請先用 resolve_part_number 補齊規格，取得完整型號後再呼叫 download_cad。"
+                f"{exc.part_number} is incomplete in series {exc.series_code}. Use resolve_part_number to select the remaining specifications before downloading."
             ),
             "code": "part_incomplete",
             "series_code": exc.series_code,
@@ -152,8 +156,7 @@ def _cad_error_response(exc: BaseException) -> dict | None:
     if isinstance(exc, AmbiguousSeries):
         return {
             "error": (
-                f"型號 {exc.part_number} 屬於多個系列。請從 series_candidates 選一個，"
-                "以 series_code 參數指定後再呼叫 download_cad。"
+                f"{exc.part_number} belongs to multiple series. Choose series_code from series_candidates and call download_cad again."
             ),
             "code": "ambiguous_series",
             "series_candidates": [
@@ -167,11 +170,10 @@ def _cad_error_response(exc: BaseException) -> dict | None:
             ],
         }
     if isinstance(exc, PartMismatch):
-        observed = "、".join(exc.observed) if exc.observed else "（沒有可驗證的證據）"
+        observed = ", ".join(exc.observed) if exc.observed else "no verifiable evidence"
         return {
             "error": (
-                f"CAD 服務產生的型號與要求不同（要求 {exc.requested}，實際 {observed}），"
-                "已丟棄產生的檔案。請真人從 misumi_url 的商品頁確認並手動下載。"
+                f"The generated CAD does not match {exc.requested} (observed: {observed}). Files were discarded. Review and download manually from misumi_url."
             ),
             "requested": exc.requested,
             "observed": list(exc.observed),
@@ -179,39 +181,34 @@ def _cad_error_response(exc: BaseException) -> dict | None:
         }
     if isinstance(exc, ArchiveError):
         return {
-            "error": f"{exc.message} 已丟棄下載的檔案。請真人從 misumi_url 的商品頁手動下載。",
+            "error": f"{exc.message} Downloaded files were discarded. Download manually from misumi_url.",
             "misumi_url": exc.misumi_url,
         }
     if isinstance(exc, RuleEvaluationFailed):
         return {
             "error": (
-                "CADENAS 規則的計算沒有完成（逾時、記憶體不足或規則執行出錯），沒有產生任何檔案。"
-                "請真人從 misumi_url 的商品頁手動下載。"
+                "CADENAS rule evaluation failed or exceeded its resource limits. No files were produced. Download manually from misumi_url."
             ),
             "misumi_url": exc.misumi_url,
         }
     if isinstance(exc, RulesFormatChanged):
         return {
             "error": (
-                "CADENAS 網站提供的規則檔格式和預期不同（網站可能已改版），無法自動計算，"
-                "沒有產生任何檔案。請真人從 misumi_url 的商品頁手動下載，並回報這個問題。"
+                "The CADENAS rule format changed. No files were produced. Download manually from misumi_url and report the issue."
             ),
             "misumi_url": exc.misumi_url,
         }
     if isinstance(exc, DownloadDirUnwritable):
         return {
             "error": (
-                f"下載目錄 {exc.path} 無法建立或寫入（{exc.reason}），沒有下載任何檔案。"
-                "這是 server 的設定問題（MISUMI_MCP_DOWNLOADS_DIR 或 MISUMI_MCP_DATA_DIR），"
-                "請告訴管理 server 的人，不要重試。"
+                f"Cannot create or write download directory {exc.path} ({exc.reason}). No files were downloaded. Check MISUMI_MCP_DOWNLOADS_DIR or MISUMI_MCP_DATA_DIR before retrying."
             ),
             "path": str(exc.path),
         }
     if isinstance(exc, TargetInUse):
         return {
             "error": (
-                f"{exc.path} 的檔案正被其他程式（例如 SolidWorks）開啟，無法取代。"
-                "請真人關閉開著檔案的程式後再呼叫 download_cad。"
+                f"Files at {exc.path} are open in another application. Close that application and call download_cad again."
             ),
             "path": str(exc.path),
         }
@@ -220,14 +217,14 @@ def _cad_error_response(exc: BaseException) -> dict | None:
 
 # 型錄與價格查不到的對象：訊息指出下一步，而不是 MISUMI 的原始訊息。
 _CATALOG_NOT_FOUND = {
-    "series_not_found": "找不到這個系列代碼。請先用 search_parts 找出正確的系列代碼。",
-    "category_not_found": "找不到這個分類代碼。請不帶參數呼叫 browse_categories 重新瀏覽分類。",
+    "series_not_found": "Series not found. Use search_parts to find the US series code.",
+    "category_not_found": "Category not found. Call browse_categories without arguments to find a US code.",
     "part_number_not_found": (
-        "這個系列中找不到該型號。請用 search_parts 確認型號與它所屬的系列代碼。"
+        "Part not found in this series. Use search_parts to check the US series and part number."
     ),
     "price_part_not_found": (
-        "MISUMI 查不到這個型號的價格（無此型號規格）。請用 resolve_part_number 確認完整型號；"
-        "不知道系列代碼時先用 search_parts。"
+        "MISUMI US could not price this part. Confirm the complete part number with "
+        "resolve_part_number, or use search_parts to find its series."
     ),
 }
 

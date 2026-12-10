@@ -63,7 +63,7 @@ README = "readme-and-terms-of-use-3d-cad-models.txt"
 
 
 def product_page(part: str, series: str) -> str:
-    return f"https://tw.misumi-ec.com/vona2/detail/{series}/?ProductCode={part}&HissuCode={part}"
+    return f"https://us.misumi-ec.com/vona2/detail/{series}/?ProductCode={part}&HissuCode={part}"
 
 
 def _names(paths) -> set[str]:

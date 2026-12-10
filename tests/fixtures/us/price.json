@@ -1,0 +1,165 @@
+{
+  "receiveDateTime": "2026-12-09T10:13:04-06:00",
+  "acceptDateTime": "2026-12-09T10:13:04-06:00",
+  "ccyCode": "USD",
+  "errorMessageList": [],
+  "warningMessageList": [],
+  "infoMessageList": [],
+  "detailList": [
+    {
+      "lineNumber": 1,
+      "leadTimeProductInquiryType": "0",
+      "leadTimeProductInquiryGroupType": "0",
+      "qty": 1,
+      "leadTimeBaseDate": "2026-12-09",
+      "orderClosingTime": "1900",
+      "product": {
+        "ginnerCode": "MDM00000529280",
+        "inputProductCode": "SFJ6-100",
+        "brandCode": "MSM1",
+        "brandName": "MISUMI",
+        "classifyCode": "03721101",
+        "seriesCode": "110302634310",
+        "marketCode": "03",
+        "productCategoryCode": "M0101000000",
+        "productName": "",
+        "soUnitQty": 1,
+        "minSoQty": 1,
+        "saturdayHolidayCountMethodType": "4",
+        "stockFlag": "0",
+        "componentType": "0",
+        "unitWeight": "23",
+        "weight": "23",
+        "weightUnit": "g"
+      },
+      "stork": {
+        "shipmentMethodCode": "00",
+        "salesUnitPriceStorkCalculationType": "0",
+        "availableStorkList": []
+      },
+      "supplier": {
+        "supplierCode": "9436"
+      },
+      "salesPrice": {
+        "salesAmount": "4.55",
+        "salesAmountIncludingTax": "4.55",
+        "salesUnitPrice": "4.55",
+        "salesUnitPriceIncludingTax": "4.55",
+        "salesUnitPriceBeforeDiscount": "4.55",
+        "salesUnitPriceBeforeDiscountIncludingTax": "4.55",
+        "taxRate": "0.00",
+        "taxAmount": "0",
+        "specialFreight": "0",
+        "specialFreightIncludingTax": "0",
+        "specialFreightCalculationType": "0",
+        "discount": {
+          "couponApplicableFlag": "1",
+          "productCustomerDiscountType": "0"
+        }
+      },
+      "leadTime": {
+        "actualShippingDays": 1,
+        "earliestShippingDays": 1,
+        "catalogDays": 1,
+        "vsd": "2026-12-10",
+        "crd": "2026-12-14",
+        "earliestVsd": "2026-12-10",
+        "earliestCrd": "2026-12-14",
+        "estimatedDateFixFlag": "1",
+        "crdFixFlag": "1"
+      },
+      "trade": {
+        "immediateShippableQty": 0,
+        "sameDayShippableQty": 0,
+        "orderableQty": 1000,
+        "partialDeliverableQty": 1000,
+        "partialDeliverableFlag": "0",
+        "availablePartialDeliveryList": [],
+        "shippingPlantCode": "00U4",
+        "shippingPlantNameNative": "USA-WH(OH)"
+      },
+      "errorMessageList": [],
+      "warningMessageList": [],
+      "infoMessageList": [
+        {
+          "code": "CE7007",
+          "message": "If order confirmation occurs after 19:00, add 1 day to the ship date."
+        }
+      ],
+      "specificationCheckMessageList": [],
+      "availableSlideList": [
+        {
+          "minQty": 1,
+          "maxQty": 4,
+          "salesUnitPrice": "4.55",
+          "salesUnitPriceIncludingTax": "4.55",
+          "actualShippingDays": 1,
+          "earliestShippingDays": 1,
+          "catalogDays": 1,
+          "vsd": "2026-12-10",
+          "earliestVsd": "2026-12-10"
+        },
+        {
+          "minQty": 5,
+          "maxQty": 12,
+          "salesUnitPrice": "4.31",
+          "salesUnitPriceIncludingTax": "4.31",
+          "actualShippingDays": 1,
+          "earliestShippingDays": 1,
+          "catalogDays": 1,
+          "vsd": "2026-12-10",
+          "earliestVsd": "2026-12-10"
+        },
+        {
+          "minQty": 13,
+          "maxQty": 19,
+          "salesUnitPrice": "4.09",
+          "salesUnitPriceIncludingTax": "4.09",
+          "actualShippingDays": 1,
+          "earliestShippingDays": 1,
+          "catalogDays": 1,
+          "vsd": "2026-12-10",
+          "earliestVsd": "2026-12-10"
+        },
+        {
+          "minQty": 20,
+          "maxQty": 600,
+          "salesUnitPrice": "3.87",
+          "salesUnitPriceIncludingTax": "3.87",
+          "actualShippingDays": 2,
+          "earliestShippingDays": 2,
+          "catalogDays": 2,
+          "vsd": "2026-12-11",
+          "earliestVsd": "2026-12-11"
+        },
+        {
+          "minQty": 601,
+          "maxQty": 700,
+          "salesUnitPrice": "3.87",
+          "salesUnitPriceIncludingTax": "3.87",
+          "actualShippingDays": 6,
+          "earliestShippingDays": 6,
+          "catalogDays": 6,
+          "vsd": "2026-12-17",
+          "earliestVsd": "2026-12-17"
+        },
+        {
+          "minQty": 701,
+          "maxQty": 1000,
+          "salesUnitPrice": "3.87",
+          "salesUnitPriceIncludingTax": "3.87",
+          "actualShippingDays": 12,
+          "earliestShippingDays": 12,
+          "catalogDays": 12,
+          "vsd": "2027-01-05",
+          "earliestVsd": "2027-01-05"
+        },
+        {
+          "minQty": 1001,
+          "salesUnitPrice": "3.87",
+          "salesUnitPriceIncludingTax": "3.87"
+        }
+      ]
+    }
+  ]
+}

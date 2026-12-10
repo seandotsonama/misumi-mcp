@@ -70,13 +70,15 @@ class Settings:
     def locks_dir(self) -> Path:
         return self.data_dir / "locks"
 
+    # US-only state names deliberately ignore legacy Taiwan session/term files,
+    # including when the user keeps the same MISUMI_MCP_DATA_DIR. Never migrate tokens.
     @property
     def session_path(self) -> Path:
-        return self.data_dir / "session.json"
+        return self.data_dir / "session-us.json"
 
     @property
     def terms_path(self) -> Path:
-        return self.data_dir / "terms.json"
+        return self.data_dir / "terms-us.json"
 
     @property
     def throttle_state_path(self) -> Path:
@@ -85,7 +87,7 @@ class Settings:
     @property
     def downloads_dir(self) -> Path:
         """CAD 檔的下載目錄。可以和資料目錄分開，讓下載的檔案放在 agent 讀得到的位置，
-        而登入狀態（session.json 等）仍留在資料目錄。"""
+        而登入狀態（session-us.json 等）仍留在資料目錄。"""
         if self.downloads_dir_override is not None:
             return self.downloads_dir_override
         return self.data_dir / "downloads"
